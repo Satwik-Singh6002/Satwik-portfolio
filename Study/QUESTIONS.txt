@@ -1,0 +1,31 @@
+                          QUESTIONS
+
+
+number is negative or positive 
+      
+                              public class main {
+public static void main(String[] args) {
+       int num = 2;
+// using if-else case
+if (num > 0)
+   System.out.println("The number is positive");
+else if (num < 0)
+System.out.println("The number is negative");
+else 
+System.out.println("zer");
+}
+}
+
+2. number is even or odd
+                         public class main
+ {
+      public static void main(String[] args) {
+           int number = 422;
+ if (number % 2 == 0)
+              System.out.println(number + " is Even");
+     else
+              System.out.println(number + " is odd");
+      }
+ }        
+
+3.
