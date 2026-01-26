@@ -17,7 +17,7 @@ function FloatingMesh({
 }) {
     const meshRef = useRef<THREE.Mesh>(null!);
 
-    useFrame((state, delta) => {
+    useFrame((_state, delta) => {
         if (meshRef.current) {
             meshRef.current.rotation.x += delta * 0.1;
             meshRef.current.rotation.y += delta * 0.15;
@@ -72,7 +72,7 @@ function Particles({ count = 200 }: { count?: number }) {
         return pos;
     }, [count]);
 
-    useFrame((state, delta) => {
+    useFrame((_state, delta) => {
         if (particlesRef.current) {
             particlesRef.current.rotation.y += delta * 0.02;
         }
