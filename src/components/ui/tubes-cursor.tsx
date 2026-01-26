@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import TypingText from '../TypingText';
 import {
     ArrowRight,
