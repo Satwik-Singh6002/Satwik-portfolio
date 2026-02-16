@@ -1,22 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import DotNavbar from './components/DotNavbar';
-// import PortfolioHero from './components/ui/portfolio-hero';
 import TubesDemo from './components/TubesDemo';
-
-import ProjectGallery from './components/ProjectGallery';
-import AboutTimeline from './components/AboutTimeline';
-import SkillsSection from './components/SkillsSection';
-import ContactForm from './components/ContactForm';
-import Footer from './components/Footer';
-import FloatingBackground from './components/FloatingBackground';
-
 import AnimatedSection from './components/AnimatedSection';
+import { Spinner } from '@/components/ui/spinner-1';
 
-// Stats counter animation hook
-// Stats counter animation hook (removed as new hero has integrated stats)
+// Lazy load below-fold sections for faster initial load
+const ProjectGallery = lazy(() => import('./components/ProjectGallery'));
+const AboutTimeline = lazy(() => import('./components/AboutTimeline'));
+const SkillsSection = lazy(() => import('./components/SkillsSection'));
+const ContactForm = lazy(() => import('./components/ContactForm'));
+const Footer = lazy(() => import('./components/Footer'));
+const FloatingBackground = lazy(() => import('./components/FloatingBackground'));
 
 
 export default function App() {
+  // Loading state for splash screen
+  const [isLoading, setIsLoading] = useState(true);
+  const [showContent, setShowContent] = useState(false);
+
   // Theme state with localStorage persistence
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
@@ -24,6 +25,24 @@ export default function App() {
     }
     return 'dark';
   });
+
+  // Handle loading animation
+  useEffect(() => {
+    // Show loader for 2.5 seconds, then fade out
+    const loadingTimer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2500);
+
+    // After loader fades out, show content
+    const contentTimer = setTimeout(() => {
+      setShowContent(true);
+    }, 3000);
+
+    return () => {
+      clearTimeout(loadingTimer);
+      clearTimeout(contentTimer);
+    };
+  }, []);
 
   // Apply theme class to document
   useEffect(() => {
@@ -37,91 +56,113 @@ export default function App() {
   }, [theme]);
 
   return (
-    <div className="min-h-screen antialiased text-white">
-      {/* Floating Background Shapes */}
-      <FloatingBackground />
+    <>
+      {/* Loading Splash Screen */}
+      <div
+        className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-50 dark:bg-slate-950 transition-opacity duration-700 ${isLoading ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+      >
+        <Spinner size={50} />
+      </div>
 
-      {/* Navigation */}
-      <DotNavbar theme={theme} setTheme={setTheme} />
+      {/* Main Content */}
+      <div className={`min-h-screen antialiased text-white transition-opacity duration-1000 ${showContent ? "opacity-100" : "opacity-0"
+        }`}>
+        <Suspense fallback={null}>
+          <FloatingBackground />
+        </Suspense>
 
-      <main>
-        {/* Hero Section */}
-        <section id="hero" aria-label="Hero">
-          {/* <PortfolioHero /> */}
-          <TubesDemo />
+        {/* Navigation */}
+        <DotNavbar theme={theme} setTheme={setTheme} />
 
-        </section>
+        <main>
+          {/* Hero Section */}
+          <section id="hero" aria-label="Hero">
+            {/* <PortfolioHero /> */}
+            <TubesDemo />
 
-        {/* Projects Section */}
-        <section id="projects" className="py-24 px-4">
-          <div className="max-w-[var(--max-width)] mx-auto">
-            <AnimatedSection animation="fadeUp">
-              <div className="text-center mb-16">
-                <h2 className="section-heading mb-4">Featured Projects</h2>
-                <p className="text-slate-400 max-w-2xl mx-auto">
-                  A collection of projects showcasing my skills in web development,
-                  3D graphics, and creative problem-solving.
-                </p>
-              </div>
-            </AnimatedSection>
-            <ProjectGallery />
-          </div>
-        </section>
+          </section>
 
-        {/* About Section */}
-        <section id="about" className="py-24 px-4 relative">
-          {/* Background decoration */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent pointer-events-none" />
+          {/* Projects Section */}
+          <section id="projects" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[var(--max-width)] mx-auto">
+              <AnimatedSection animation="fadeUp">
+                <div className="text-center mb-8 sm:mb-12 md:mb-16">
+                  <h2 className="section-heading mb-3 sm:mb-4">Featured Projects</h2>
+                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
+                    A collection of projects showcasing my skills in web development,
+                    3D graphics, and creative problem-solving.
+                  </p>
+                </div>
+              </AnimatedSection>
+              <Suspense fallback={<div className="min-h-[400px]" />}>
+                <ProjectGallery />
+              </Suspense>
+            </div>
+          </section>
 
-          <div className="max-w-[var(--max-width)] mx-auto relative">
-            <AnimatedSection animation="fadeUp">
-              <div className="text-center mb-16">
-                <h2 className="section-heading mb-4">About Me</h2>
-                <p className="text-slate-400 max-w-2xl mx-auto">
-                  The person behind the code - my journey, education, and what drives me.
-                </p>
-              </div>
-            </AnimatedSection>
-            <AboutTimeline />
-          </div>
-        </section>
+          {/* About Section */}
+          <section id="about" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative">
+            {/* Background decoration */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent pointer-events-none" />
 
-        {/* Skills Section */}
-        <section id="skills" className="py-24 px-4">
-          <div className="max-w-[var(--max-width)] mx-auto">
-            <AnimatedSection animation="fadeUp">
-              <div className="text-center mb-16">
-                <h2 className="section-heading mb-4">Skills & Expertise</h2>
-                <p className="text-slate-400 max-w-2xl mx-auto">
-                  A blend of technical proficiency and creative thinking that I bring to every project.
-                </p>
-              </div>
-            </AnimatedSection>
-            <SkillsSection />
-          </div>
-        </section>
+            <div className="max-w-[var(--max-width)] mx-auto relative">
+              <AnimatedSection animation="fadeUp">
+                <div className="text-center mb-8 sm:mb-12 md:mb-16">
+                  <h2 className="section-heading mb-3 sm:mb-4">About Me</h2>
+                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
+                    The person behind the code - my journey, education, and what drives me.
+                  </p>
+                </div>
+              </AnimatedSection>
+              <Suspense fallback={<div className="min-h-[400px]" />}>
+                <AboutTimeline />
+              </Suspense>
+            </div>
+          </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="py-24 px-4 relative">
-          {/* Background decoration */}
-          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-sky-900/10 to-transparent pointer-events-none" />
+          {/* Skills Section */}
+          <section id="skills" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[var(--max-width)] mx-auto">
+              <AnimatedSection animation="fadeUp">
+                <div className="text-center mb-8 sm:mb-12 md:mb-16">
+                  <h2 className="section-heading mb-3 sm:mb-4">Skills & Expertise</h2>
+                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
+                    A blend of technical proficiency and creative thinking that I bring to every project.
+                  </p>
+                </div>
+              </AnimatedSection>
+              <Suspense fallback={<div className="min-h-[400px]" />}>
+                <SkillsSection />
+              </Suspense>
+            </div>
+          </section>
 
-          <div className="max-w-[var(--max-width)] mx-auto relative">
-            <AnimatedSection animation="fadeUp">
-              <div className="text-center mb-16">
-                <h2 className="section-heading mb-4">Get In Touch</h2>
-                <p className="text-slate-400 max-w-2xl mx-auto">
-                  Have a project in mind or want to collaborate? I'd love to hear from you!
-                </p>
-              </div>
-            </AnimatedSection>
-            <ContactForm />
-          </div>
-        </section>
-      </main>
+          {/* Contact Section */}
+          <section id="contact" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative">
+            {/* Background decoration */}
+            <div className="absolute inset-0 bg-gradient-to-t from-transparent via-sky-900/10 to-transparent pointer-events-none" />
 
-      {/* Footer */}
-      <Footer />
-    </div>
+            <div className="max-w-[var(--max-width)] mx-auto relative">
+              <AnimatedSection animation="fadeUp">
+                <div className="text-center mb-8 sm:mb-12 md:mb-16">
+                  <h2 className="section-heading mb-3 sm:mb-4">Get In Touch</h2>
+                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
+                    Have a project in mind or want to collaborate? I'd love to hear from you!
+                  </p>
+                </div>
+              </AnimatedSection>
+              <Suspense fallback={<div className="min-h-[400px]" />}>
+                <ContactForm />
+              </Suspense>
+            </div>
+          </section>
+        </main>
+
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+      </div>
+    </>
   );
 }

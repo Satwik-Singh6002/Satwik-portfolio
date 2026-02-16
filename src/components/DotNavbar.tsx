@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface DotNavbarProps {
     theme: 'light' | 'dark';
@@ -16,50 +16,56 @@ const navItems = [
 export default function DotNavbar({ theme, setTheme }: DotNavbarProps) {
     const [activeSection, setActiveSection] = useState('hero');
 
-    // Scroll spy - detect which section is currently in view
+    // Scroll spy - detect which section is currently in view (throttled for performance)
     useEffect(() => {
+        let ticking = false;
         const handleScroll = () => {
-            const sections = navItems.map((item) => {
-                const element = document.getElementById(item.id);
-                if (element) {
-                    const rect = element.getBoundingClientRect();
-                    return {
-                        id: item.id,
-                        top: rect.top,
-                        bottom: rect.bottom,
-                    };
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                const sections = navItems.map((item) => {
+                    const element = document.getElementById(item.id);
+                    if (element) {
+                        const rect = element.getBoundingClientRect();
+                        return {
+                            id: item.id,
+                            top: rect.top,
+                            bottom: rect.bottom,
+                        };
+                    }
+                    return null;
+                }).filter(Boolean);
+
+                const viewportHeight = window.innerHeight;
+                const current = sections.find(
+                    (section) =>
+                        section && section.top <= viewportHeight / 2 && section.bottom >= viewportHeight / 2
+                );
+
+                if (current) {
+                    setActiveSection(current.id);
                 }
-                return null;
-            }).filter(Boolean);
-
-            const viewportHeight = window.innerHeight;
-            const current = sections.find(
-                (section) =>
-                    section && section.top <= viewportHeight / 2 && section.bottom >= viewportHeight / 2
-            );
-
-            if (current) {
-                setActiveSection(current.id);
-            }
+                ticking = false;
+            });
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll(); // Initial check
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const handleNavClick = (sectionId: string) => {
+    const handleNavClick = useCallback((sectionId: string) => {
         const element = document.getElementById(sectionId);
         if (element) {
             element.scrollIntoView({ behavior: 'smooth' });
         }
-    };
+    }, []);
 
-    const toggleTheme = () => {
+    const toggleTheme = useCallback(() => {
         const newTheme = theme === 'dark' ? 'light' : 'dark';
         setTheme(newTheme);
         localStorage.setItem('theme', newTheme);
-    };
+    }, [theme, setTheme]);
 
     const isDark = theme === 'dark';
 
@@ -219,6 +225,12 @@ export default function DotNavbar({ theme, setTheme }: DotNavbarProps) {
         }
 
         /* Mobile Responsive */
+        @media (max-width: 1024px) {
+          .dot-label {
+            display: none;
+          }
+        }
+
         @media (max-width: 768px) {
           .dot-navbar {
             right: 12px;
@@ -246,10 +258,6 @@ export default function DotNavbar({ theme, setTheme }: DotNavbarProps) {
             width: 18px;
             height: 18px;
           }
-
-          .dot-label {
-            display: none;
-          }
         }
 
         /* Hide on very small screens */
@@ -258,6 +266,27 @@ export default function DotNavbar({ theme, setTheme }: DotNavbarProps) {
             right: 8px;
             padding: 10px 8px;
             gap: 14px;
+          }
+
+          .dot {
+            width: 8px;
+            height: 8px;
+          }
+
+          .dot-nav-item.active .dot,
+          .dot-nav-item:hover .dot {
+            width: 10px;
+            height: 10px;
+          }
+
+          .theme-toggle {
+            width: 32px;
+            height: 32px;
+          }
+
+          .theme-toggle svg {
+            width: 16px;
+            height: 16px;
           }
         }
       `}</style>

@@ -181,11 +181,11 @@ export default function SkillsSection() {
     }, [hasAnimated]);
 
     return (
-        <div className="space-y-16">
+        <div className="space-y-10 sm:space-y-12 md:space-y-16">
             {/* Top Skills Cards */}
             <div ref={containerRef}>
-                <h3 className="text-2xl font-bold text-white mb-8">Core Strengths</h3>
-                <div className="grid md:grid-cols-3 gap-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8">Core Strengths</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
                     {topSkills.map((skill) => (
                         <TiltCard
                             key={skill.title}
@@ -195,7 +195,7 @@ export default function SkillsSection() {
                         >
                             <div className="card group text-center h-full">
                                 {/* Icon with 3D effect */}
-                                <div className={`w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${skill.gradient} flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}
+                                <div className={`w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 mx-auto mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-gradient-to-br ${skill.gradient} flex items-center justify-center text-3xl sm:text-4xl shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}
                                     style={{
                                         boxShadow: `0 20px 40px -10px rgba(0,0,0,0.3), 0 0 30px ${skill.gradient.includes('amber') ? 'rgba(245, 158, 11, 0.3)' : skill.gradient.includes('sky') ? 'rgba(14, 165, 233, 0.3)' : 'rgba(168, 85, 247, 0.3)'}`
                                     }}
@@ -203,11 +203,11 @@ export default function SkillsSection() {
                                     {skill.icon}
                                 </div>
 
-                                <h4 className="text-xl font-bold text-white mb-2 group-hover:text-sky-400 transition-colors duration-300">
+                                <h4 className="text-lg sm:text-xl font-bold text-white mb-1.5 sm:mb-2 group-hover:text-sky-400 transition-colors duration-300">
                                     {skill.title}
                                 </h4>
 
-                                <p className="text-slate-400 text-sm leading-relaxed mb-4">
+                                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
                                     {skill.description}
                                 </p>
 
@@ -230,8 +230,8 @@ export default function SkillsSection() {
 
             {/* Technical Skills */}
             <div>
-                <h3 className="text-2xl font-bold text-white mb-8">Technical Stack</h3>
-                <div className="grid md:grid-cols-2 gap-8">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8">Technical Stack</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 md:gap-8">
                     {skillCategories.map((category, categoryIndex) => (
                         <TiltCard
                             key={category.title}
@@ -239,8 +239,8 @@ export default function SkillsSection() {
                             intensity={8}
                             glareEnabled={true}
                         >
-                            <h4 className="text-lg font-semibold text-sky-400 mb-6">{category.title}</h4>
-                            <div className="space-y-5">
+                            <h4 className="text-base sm:text-lg font-semibold text-sky-400 mb-4 sm:mb-6">{category.title}</h4>
+                            <div className="space-y-4 sm:space-y-5">
                                 {category.skills.map((skill, skillIndex) => (
                                     <SkillBar
                                         key={skill.name}
@@ -256,12 +256,12 @@ export default function SkillsSection() {
 
             {/* Tech Icons Row */}
             <div className="text-center">
-                <h3 className="text-xl font-semibold text-white mb-6">Technologies I Work With</h3>
-                <div className="flex flex-wrap justify-center gap-4">
+                <h3 className="text-lg sm:text-xl font-semibold text-white mb-4 sm:mb-6">Technologies I Work With</h3>
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 px-2">
                     {['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Python', 'Node.js', 'Three.js', 'Git', 'Tailwind'].map((tech, index) => (
                         <div
                             key={tech}
-                            className="px-4 py-2 rounded-full glass text-slate-300 hover:text-sky-400 hover:border-sky-500/50 transition-all duration-300 hover:-translate-y-2 hover:scale-110 cursor-default hover:shadow-lg hover:shadow-sky-500/20"
+                            className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full glass text-xs sm:text-sm text-slate-300 hover:text-sky-400 hover:border-sky-500/50 transition-all duration-300 hover:-translate-y-2 hover:scale-110 cursor-default hover:shadow-lg hover:shadow-sky-500/20"
                             style={{
                                 animationDelay: `${index * 0.05}s`
                             }}

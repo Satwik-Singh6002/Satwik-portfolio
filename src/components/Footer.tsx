@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 const socialLinks = [
     {
         name: 'LinkedIn',
@@ -29,31 +31,31 @@ const socialLinks = [
     }
 ];
 
-export default function Footer() {
+function Footer() {
     return (
-        <footer className="relative mt-20 border-t border-white/10">
+        <footer className="relative mt-12 sm:mt-16 md:mt-20 border-t border-white/10">
             {/* Gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent pointer-events-none" />
 
-            <div className="relative max-w-[var(--max-width)] mx-auto px-4 py-12">
-                <div className="grid md:grid-cols-3 gap-8 items-center">
+            <div className="relative max-w-[var(--max-width)] mx-auto px-4 sm:px-6 py-8 sm:py-10 md:py-12">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center">
                     {/* Logo & tagline */}
                     <div className="text-center md:text-left">
-                        <h2 className="font-display font-bold text-2xl gradient-text mb-2">
+                        <h2 className="font-display font-bold text-xl sm:text-2xl gradient-text mb-1 sm:mb-2">
                             SATWIK SINGH
                         </h2>
-                        <p className="text-slate-400 text-sm">
+                        <p className="text-slate-400 text-xs sm:text-sm">
                             Full-Stack Developer & Digital Creator
                         </p>
                     </div>
 
                     {/* Quick links */}
-                    <div className="flex justify-center gap-6">
+                    <div className="flex justify-center gap-4 sm:gap-6 flex-wrap">
                         {['Home', 'Projects', 'About', 'Contact'].map((link) => (
                             <a
                                 key={link}
                                 href={`#${link.toLowerCase()}`}
-                                className="text-slate-400 hover:text-sky-400 transition-colors text-sm link-hover"
+                                className="text-slate-400 hover:text-sky-400 transition-colors text-xs sm:text-sm link-hover"
                             >
                                 {link}
                             </a>
@@ -61,14 +63,14 @@ export default function Footer() {
                     </div>
 
                     {/* Social links */}
-                    <div className="flex justify-center md:justify-end gap-4">
+                    <div className="flex justify-center md:justify-end gap-3 sm:gap-4">
                         {socialLinks.map((social) => (
                             <a
                                 key={social.name}
                                 href={social.href}
                                 target={social.href.startsWith('http') ? '_blank' : undefined}
                                 rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                className="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-sky-400 hover:border-sky-500/50 hover:-translate-y-1 transition-all duration-300"
+                                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl glass flex items-center justify-center text-slate-400 hover:text-sky-400 hover:border-sky-500/50 hover:-translate-y-1 transition-all duration-300"
                                 aria-label={social.name}
                             >
                                 {social.icon}
@@ -78,11 +80,11 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom section */}
-                <div className="mt-8 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-slate-500 text-sm">
+                <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+                    <p className="text-slate-500 text-xs sm:text-sm text-center md:text-left">
                         © {new Date().getFullYear()} Satwik Singh. All rights reserved.
                     </p>
-                    <p className="text-slate-600 text-xs">
+                    <p className="text-slate-600 text-xs text-center md:text-right">
                         Built with React, Three.js & ❤️
                     </p>
                 </div>
@@ -90,3 +92,5 @@ export default function Footer() {
         </footer>
     );
 }
+
+export default memo(Footer);

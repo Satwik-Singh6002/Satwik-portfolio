@@ -74,29 +74,29 @@ export default function ContactForm() {
     };
 
     return (
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 md:gap-12">
             {/* Contact Info */}
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8 order-2 md:order-1">
                 <div>
-                    <h3 className="text-2xl font-bold text-white mb-4">Let's Connect</h3>
-                    <p className="text-slate-400 leading-relaxed">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Let's Connect</h3>
+                    <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
                         I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
                         Feel free to reach out!
                     </p>
                 </div>
 
                 {/* Contact Cards */}
-                <div className="space-y-4">
+                <div className="space-y-3 sm:space-y-4">
                     <a
                         href="mailto:im.satwik06@gmail.com"
-                        className="card flex items-center gap-4 group"
+                        className="card flex items-center gap-3 sm:gap-4 group"
                     >
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-lg sm:text-xl group-hover:scale-110 transition-transform flex-shrink-0">
                             ✉️
                         </div>
-                        <div>
-                            <h4 className="font-semibold text-white group-hover:text-sky-400 transition-colors">Email</h4>
-                            <p className="text-slate-400 text-sm">im.satwik06@gmail.com</p>
+                        <div className="min-w-0 flex-1">
+                            <h4 className="font-semibold text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors">Email</h4>
+                            <p className="text-slate-400 text-xs sm:text-sm truncate">im.satwik06@gmail.com</p>
                         </div>
                     </a>
 
@@ -104,34 +104,34 @@ export default function ContactForm() {
                         href="https://www.linkedin.com/in/satwik-singh-38a44036a"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="card flex items-center gap-4 group"
+                        className="card flex items-center gap-3 sm:gap-4 group"
                     >
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-lg sm:text-xl group-hover:scale-110 transition-transform flex-shrink-0">
                             💼
                         </div>
-                        <div>
-                            <h4 className="font-semibold text-white group-hover:text-sky-400 transition-colors">LinkedIn</h4>
-                            <p className="text-slate-400 text-sm">satwik-singh-38a44036a</p>
+                        <div className="min-w-0 flex-1">
+                            <h4 className="font-semibold text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors">LinkedIn</h4>
+                            <p className="text-slate-400 text-xs sm:text-sm truncate">satwik-singh-38a44036a</p>
                         </div>
                     </a>
 
-                    <div className="card flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-xl">
+                    <div className="card flex items-center gap-3 sm:gap-4">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
                             📍
                         </div>
-                        <div>
-                            <h4 className="font-semibold text-white">Location</h4>
-                            <p className="text-slate-400 text-sm">Jaipur, Rajasthan, India</p>
+                        <div className="min-w-0 flex-1">
+                            <h4 className="font-semibold text-sm sm:text-base text-white">Location</h4>
+                            <p className="text-slate-400 text-xs sm:text-sm">Jaipur, Rajasthan, India</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Contact Form */}
-            <form onSubmit={handleSubmit} className="card space-y-6">
+            <form onSubmit={handleSubmit} className="card space-y-4 sm:space-y-5 md:space-y-6 order-1 md:order-2">
                 {/* Name Field */}
                 <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label htmlFor="name" className="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5 sm:mb-2">
                         Your Name
                     </label>
                     <input
@@ -141,7 +141,7 @@ export default function ContactForm() {
                         value={formData.name}
                         onChange={handleChange}
                         className={clsx(
-                            'w-full px-4 py-3 rounded-xl bg-white/5 border text-white placeholder-slate-500 transition-all duration-300',
+                            'w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl bg-white/5 border text-sm sm:text-base text-white placeholder-slate-500 transition-all duration-300',
                             errors.name
                                 ? 'border-red-500 focus:border-red-400'
                                 : 'border-white/10 focus:border-sky-500'
@@ -152,13 +152,13 @@ export default function ContactForm() {
                         aria-describedby={errors.name ? 'name-error' : undefined}
                     />
                     {errors.name && (
-                        <p id="name-error" className="mt-1 text-sm text-red-400">{errors.name}</p>
+                        <p id="name-error" className="mt-1 text-xs sm:text-sm text-red-400">{errors.name}</p>
                     )}
                 </div>
 
                 {/* Email Field */}
                 <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label htmlFor="email" className="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5 sm:mb-2">
                         Email Address
                     </label>
                     <input
@@ -168,7 +168,7 @@ export default function ContactForm() {
                         value={formData.email}
                         onChange={handleChange}
                         className={clsx(
-                            'w-full px-4 py-3 rounded-xl bg-white/5 border text-white placeholder-slate-500 transition-all duration-300',
+                            'w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl bg-white/5 border text-sm sm:text-base text-white placeholder-slate-500 transition-all duration-300',
                             errors.email
                                 ? 'border-red-500 focus:border-red-400'
                                 : 'border-white/10 focus:border-sky-500'
@@ -179,13 +179,13 @@ export default function ContactForm() {
                         aria-describedby={errors.email ? 'email-error' : undefined}
                     />
                     {errors.email && (
-                        <p id="email-error" className="mt-1 text-sm text-red-400">{errors.email}</p>
+                        <p id="email-error" className="mt-1 text-xs sm:text-sm text-red-400">{errors.email}</p>
                     )}
                 </div>
 
                 {/* Message Field */}
                 <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label htmlFor="message" className="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5 sm:mb-2">
                         Your Message
                     </label>
                     <textarea
@@ -195,7 +195,7 @@ export default function ContactForm() {
                         onChange={handleChange}
                         rows={5}
                         className={clsx(
-                            'w-full px-4 py-3 rounded-xl bg-white/5 border text-white placeholder-slate-500 resize-none transition-all duration-300',
+                            'w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl bg-white/5 border text-sm sm:text-base text-white placeholder-slate-500 resize-none transition-all duration-300',
                             errors.message
                                 ? 'border-red-500 focus:border-red-400'
                                 : 'border-white/10 focus:border-sky-500'
@@ -206,7 +206,7 @@ export default function ContactForm() {
                         aria-describedby={errors.message ? 'message-error' : undefined}
                     />
                     {errors.message && (
-                        <p id="message-error" className="mt-1 text-sm text-red-400">{errors.message}</p>
+                        <p id="message-error" className="mt-1 text-xs sm:text-sm text-red-400">{errors.message}</p>
                     )}
                 </div>
 
@@ -215,7 +215,7 @@ export default function ContactForm() {
                     type="submit"
                     disabled={status === 'sending'}
                     className={clsx(
-                        'w-full py-3 px-6 rounded-xl font-semibold text-white transition-all duration-300',
+                        'w-full py-2.5 sm:py-3 px-5 sm:px-6 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold text-white transition-all duration-300',
                         status === 'sending'
                             ? 'bg-slate-600 cursor-not-allowed'
                             : 'btn-primary'
@@ -236,12 +236,12 @@ export default function ContactForm() {
 
                 {/* Status Messages */}
                 {status === 'sent' && (
-                    <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-center">
+                    <div className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm text-center">
                         ✅ Message sent successfully! I'll get back to you soon.
                     </div>
                 )}
                 {status === 'error' && (
-                    <div className="p-4 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 text-center">
+                    <div className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 text-xs sm:text-sm text-center">
                         ❌ Something went wrong. Please try again later.
                     </div>
                 )}

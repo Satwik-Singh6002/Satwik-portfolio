@@ -1,4 +1,4 @@
-import { useRef, useEffect, type ReactNode } from 'react';
+import { useRef, useEffect, memo, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 
 interface TiltCardProps {
@@ -9,7 +9,7 @@ interface TiltCardProps {
     scale?: number;
 }
 
-export default function TiltCard({
+function TiltCard({
     children,
     className = '',
     intensity = 15,
@@ -116,3 +116,5 @@ export default function TiltCard({
         </div>
     );
 }
+
+export default memo(TiltCard);

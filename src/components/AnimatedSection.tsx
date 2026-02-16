@@ -1,4 +1,4 @@
-import { useRef, useEffect, type ReactNode } from 'react';
+import { useRef, useEffect, memo, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 
 interface AnimatedSectionProps {
@@ -10,7 +10,7 @@ interface AnimatedSectionProps {
     threshold?: number;
 }
 
-export default function AnimatedSection({
+function AnimatedSection({
     children,
     className = '',
     animation = 'fadeUp',
@@ -78,3 +78,5 @@ export default function AnimatedSection({
         </div>
     );
 }
+
+export default memo(AnimatedSection);

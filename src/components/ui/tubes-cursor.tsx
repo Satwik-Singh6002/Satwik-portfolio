@@ -169,8 +169,8 @@ export default function TubesCursor() {
       `}</style>
 
             {/* Hero Content Overlay */}
-            <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-12 sm:px-6 md:pt-32 md:pb-20 lg:px-8 min-h-screen flex flex-col justify-center pointer-events-none">
-                <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 items-center">
+            <div className="relative z-10 mx-auto max-w-7xl px-4 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-12 md:pt-32 md:pb-20 lg:px-8 min-h-screen flex flex-col justify-center pointer-events-none">
+                <div className="grid grid-cols-1 gap-8 sm:gap-10 md:gap-12 lg:grid-cols-12 lg:gap-8 items-center">
 
                     {/* --- LEFT COLUMN --- */}
                     <div className="lg:col-span-7 flex flex-col justify-center space-y-8">
@@ -253,47 +253,47 @@ export default function TubesCursor() {
                     </div>
 
                     {/* --- RIGHT COLUMN --- */}
-                    <div className="lg:col-span-5 space-y-6 pointer-events-auto">
+                    <div className="lg:col-span-5 space-y-4 sm:space-y-5 md:space-y-6 pointer-events-auto">
 
                         {/* Stats Card */}
-                        <div className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-900/10 to-purple-900/10 p-8 backdrop-blur-sm shadow-2xl shadow-blue-900/30 hover:backdrop-blur-md transition-all">
+                        <div className="animate-fade-in delay-500 relative overflow-hidden rounded-2xl sm:rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-900/10 to-purple-900/10 p-6 sm:p-7 md:p-8 backdrop-blur-sm shadow-2xl shadow-blue-900/30 hover:backdrop-blur-md transition-all">
                             {/* Card Glow Effect */}
                             <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
                             <div className="absolute bottom-0 left-0 -ml-16 -mb-16 h-48 w-48 rounded-full bg-purple-500/10 blur-3xl pointer-events-none" />
 
                             <div className="relative z-10">
-                                <div className="flex items-center gap-4 mb-8">
-                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 ring-1 ring-blue-400/30 backdrop-blur-sm">
-                                        <Target className="h-7 w-7 text-blue-300" />
+                                <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+                                    <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 ring-1 ring-blue-400/30 backdrop-blur-sm">
+                                        <Target className="h-6 w-6 sm:h-7 sm:w-7 text-blue-300" />
                                     </div>
                                     <div>
-                                        <div className="text-4xl font-bold tracking-tight text-white">50+</div>
-                                        <div className="text-sm text-blue-300/80">Projects Completed</div>
+                                        <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white">50+</div>
+                                        <div className="text-xs sm:text-sm text-blue-300/80">Projects Completed</div>
                                     </div>
                                 </div>
 
                                 {/* Progress Bar Section */}
-                                <div className="space-y-3 mb-8">
-                                    <div className="flex justify-between text-sm">
+                                <div className="space-y-2 sm:space-y-3 mb-6 sm:mb-8">
+                                    <div className="flex justify-between text-xs sm:text-sm">
                                         <span className="text-blue-300/80">Project Success Rate</span>
                                         <span className="text-white font-medium">98%</span>
                                     </div>
-                                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-blue-900/50">
+                                    <div className="h-2 sm:h-2.5 w-full overflow-hidden rounded-full bg-blue-900/50">
                                         <div className="h-full w-[98%] rounded-full bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 animate-shimmer" />
                                     </div>
                                 </div>
 
-                                <div className="h-px w-full bg-gradient-to-r from-transparent via-blue-400/30 to-transparent mb-6" />
+                                <div className="h-px w-full bg-gradient-to-r from-transparent via-blue-400/30 to-transparent mb-4 sm:mb-6" />
 
                                 {/* Mini Stats Grid */}
-                                <div className="grid grid-cols-3 gap-4 text-center">
+                                <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
                                     <StatItem value="3+" label="Years Exp" />
                                     <StatItem value="24/7" label="Dedicated" />
                                     <StatItem value="100%" label="Quality" />
                                 </div>
 
                                 {/* Tag Pills */}
-                                <div className="mt-8 flex flex-wrap gap-2">
+                                <div className="mt-6 sm:mt-8 flex flex-wrap gap-1.5 sm:gap-2">
                                     <div className="inline-flex items-center gap-1.5 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1.5 text-[10px] font-medium tracking-wide text-green-300">
                                         <span className="relative flex h-2 w-2">
                                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
@@ -314,8 +314,8 @@ export default function TubesCursor() {
                         </div>
 
                         {/* Tech Stack Marquee Card */}
-                        <div className="animate-fade-in delay-600 relative overflow-hidden rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-900/10 to-purple-900/10 py-6 backdrop-blur-sm">
-                            <h3 className="mb-4 px-6 text-xs font-medium text-blue-300/80 uppercase tracking-wider">Tech Stack</h3>
+                        <div className="animate-fade-in delay-600 relative overflow-hidden rounded-2xl sm:rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-900/10 to-purple-900/10 py-4 sm:py-5 md:py-6 backdrop-blur-sm">
+                            <h3 className="mb-3 sm:mb-4 px-4 sm:px-6 text-xs font-medium text-blue-300/80 uppercase tracking-wider">Tech Stack</h3>
 
                             <div
                                 className="relative flex overflow-hidden"

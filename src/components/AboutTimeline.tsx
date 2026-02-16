@@ -97,22 +97,22 @@ export default function AboutTimeline() {
     }, []);
 
     return (
-        <div className="space-y-12">
+        <div className="space-y-8 sm:space-y-10 md:space-y-12">
             {/* About Introduction with Profile Photo */}
-            <div className="flex flex-col lg:flex-row gap-12 items-center">
+            <div className="flex flex-col lg:flex-row gap-8 sm:gap-10 md:gap-12 items-center">
                 {/* Text Content - Left Side */}
-                <div className="flex-1 max-w-2xl">
-                    <p className="text-lg text-slate-300 leading-relaxed mb-4">
+                <div className="flex-1 max-w-2xl order-2 lg:order-1">
+                    <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-3 sm:mb-4">
                         I'm a passionate and motivated <span className="text-sky-400 font-semibold">Computer Science student</span> at
                         Jaipur National University with strong communication and leadership skills. I enjoy working in team environments,
                         taking initiative, and helping projects move forward with clarity and collaboration.
                     </p>
-                    <p className="text-lg text-slate-300 leading-relaxed mb-4">
+                    <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-3 sm:mb-4">
                         I possess hands-on knowledge of web development technologies, including{' '}
                         <span className="text-purple-400 font-semibold">HTML, CSS, JavaScript, and Python</span>, and have earned
                         certifications in these areas to strengthen my understanding and skills further.
                     </p>
-                    <p className="text-lg text-slate-300 leading-relaxed">
+                    <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
                         I'm always eager to learn, grow, and take on new challenges. Whether it's building responsive websites or
                         contributing to creative tech solutions, I bring both technical knowledge and a positive, team-oriented mindset
                         to the table.
@@ -120,32 +120,34 @@ export default function AboutTimeline() {
                 </div>
 
                 {/* Profile Photo - Right Side */}
-                <div ref={photoRef} className="flex-shrink-0">
+                <div ref={photoRef} className="flex-shrink-0 order-1 lg:order-2">
                     <div className="relative group">
                         {/* Outer glow effect */}
                         <div className="absolute -inset-1 bg-gradient-to-r from-sky-500 via-purple-500 to-cyan-500 rounded-2xl blur-md opacity-50 group-hover:opacity-75 transition-opacity duration-500" />
 
                         {/* Gradient border frame */}
-                        <div className="relative p-1 bg-gradient-to-r from-sky-500 via-purple-500 to-cyan-500 rounded-2xl">
+                        <div className="relative p-1 bg-gradient-to-r from-sky-500 via-purple-500 to-cyan-500 rounded-xl sm:rounded-2xl">
                             {/* Inner frame */}
-                            <div className="bg-slate-900 rounded-xl overflow-hidden">
+                            <div className="bg-slate-900 rounded-lg sm:rounded-xl overflow-hidden">
                                 <img
                                     src="/profile.jpg"
                                     alt="Satwik Singh"
-                                    className="w-72 h-80 object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-56 h-64 sm:w-64 sm:h-72 md:w-72 md:h-80 object-cover object-top transition-transform duration-500 group-hover:scale-105"
                                 />
                             </div>
                         </div>
 
                         {/* Decorative corner accents */}
-                        <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-sky-400 rounded-tl-lg" />
-                        <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-purple-400 rounded-tr-lg" />
-                        <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-cyan-400 rounded-bl-lg" />
-                        <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-sky-400 rounded-br-lg" />
+                        <div className="absolute -top-1 -left-1 sm:-top-2 sm:-left-2 w-4 h-4 sm:w-6 sm:h-6 border-t-2 border-l-2 border-sky-400 rounded-tl-lg" />
+                        <div className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 w-4 h-4 sm:w-6 sm:h-6 border-t-2 border-r-2 border-purple-400 rounded-tr-lg" />
+                        <div className="absolute -bottom-1 -left-1 sm:-bottom-2 sm:-left-2 w-4 h-4 sm:w-6 sm:h-6 border-b-2 border-l-2 border-cyan-400 rounded-bl-lg" />
+                        <div className="absolute -bottom-1 -right-1 sm:-bottom-2 sm:-right-2 w-4 h-4 sm:w-6 sm:h-6 border-b-2 border-r-2 border-sky-400 rounded-br-lg" />
 
-                        {/* Floating animated labels around the photo */}
+                        {/* Floating animated labels around the photo - hidden on mobile */}
                         <div
-                            className="absolute -right-20 top-6 px-3 py-1.5 glass rounded-lg text-sm text-sky-400 font-medium shadow-lg shadow-sky-500/20 cursor-pointer hover:scale-110 transition-transform floating-label"
+                            className="hidden md:block absolute -right-20 top-6 px-3 py-1.5 glass rounded-lg text-sm text-sky-400 font-medium shadow-lg shadow-sky-500/20 cursor-pointer hover:scale-110 transition-transform floating-label"
                             style={{ animation: 'floatLabel1 4s ease-in-out infinite' }}
                         >
                             <span className="flex items-center gap-1.5">
@@ -153,7 +155,7 @@ export default function AboutTimeline() {
                             </span>
                         </div>
                         <div
-                            className="absolute -left-24 top-1/2 -translate-y-1/2 px-3 py-1.5 glass rounded-lg text-sm text-purple-400 font-medium shadow-lg shadow-purple-500/20 cursor-pointer hover:scale-110 transition-transform floating-label"
+                            className="hidden md:block absolute -left-24 top-1/2 -translate-y-1/2 px-3 py-1.5 glass rounded-lg text-sm text-purple-400 font-medium shadow-lg shadow-purple-500/20 cursor-pointer hover:scale-110 transition-transform floating-label"
                             style={{ animation: 'floatLabel2 5s ease-in-out infinite', animationDelay: '0.5s' }}
                         >
                             <span className="flex items-center gap-1.5">
@@ -161,7 +163,7 @@ export default function AboutTimeline() {
                             </span>
                         </div>
                         <div
-                            className="absolute -right-16 bottom-6 px-3 py-1.5 glass rounded-lg text-sm text-cyan-400 font-medium shadow-lg shadow-cyan-500/20 cursor-pointer hover:scale-110 transition-transform floating-label"
+                            className="hidden md:block absolute -right-16 bottom-6 px-3 py-1.5 glass rounded-lg text-sm text-cyan-400 font-medium shadow-lg shadow-cyan-500/20 cursor-pointer hover:scale-110 transition-transform floating-label"
                             style={{ animation: 'floatLabel3 4.5s ease-in-out infinite', animationDelay: '1s' }}
                         >
                             <span className="flex items-center gap-1.5">
@@ -227,39 +229,41 @@ export default function AboutTimeline() {
             {/* Timeline */}
             <div className="relative">
                 {/* Section Title */}
-                <h3 className="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8 flex items-center gap-2 sm:gap-3">
                     <span className="text-sky-400">📚</span>
                     My Journey
                 </h3>
 
                 {/* Vertical line */}
-                <div className="absolute left-8 top-16 bottom-0 w-0.5 bg-gradient-to-b from-sky-500 via-purple-500 to-cyan-500 hidden md:block" />
+                <div className="absolute left-6 sm:left-8 top-12 sm:top-16 bottom-0 w-0.5 bg-gradient-to-b from-sky-500 via-purple-500 to-cyan-500 hidden md:block" />
 
-                <div className="space-y-8">
+                <div className="space-y-6 sm:space-y-8">
                     {timelineItems.map((item, index) => (
                         <div
                             key={index}
-                            className="relative flex gap-6 group"
+                            className="relative flex gap-4 sm:gap-6 group"
                         >
                             {/* Icon */}
-                            <div className="relative z-10 flex-shrink-0 w-16 h-16 rounded-xl bg-gradient-to-br from-sky-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center text-sky-400 group-hover:scale-110 group-hover:border-sky-500/50 transition-all duration-300">
-                                {iconMap[item.icon]}
+                            <div className="relative z-10 flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-lg sm:rounded-xl bg-gradient-to-br from-sky-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center text-sky-400 group-hover:scale-110 group-hover:border-sky-500/50 transition-all duration-300">
+                                <div className="w-5 h-5 sm:w-6 sm:h-6">
+                                    {iconMap[item.icon]}
+                                </div>
                             </div>
 
                             {/* Content */}
                             <div className="flex-1 card group-hover:border-sky-500/30">
-                                <div className="flex flex-wrap items-center gap-3 mb-2">
-                                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+                                    <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 text-xs font-semibold rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30">
                                         {item.year}
                                     </span>
                                 </div>
-                                <h3 className="text-xl font-bold text-white mb-1 group-hover:text-sky-400 transition-colors">
+                                <h3 className="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-sky-400 transition-colors">
                                     {item.title}
                                 </h3>
-                                <p className="text-purple-400 font-medium mb-2">
+                                <p className="text-sm sm:text-base text-purple-400 font-medium mb-1.5 sm:mb-2">
                                     {item.subtitle}
                                 </p>
-                                <p className="text-slate-400 leading-relaxed">
+                                <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
                                     {item.description}
                                 </p>
                             </div>

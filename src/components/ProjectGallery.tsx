@@ -87,11 +87,11 @@ export default function ProjectGallery() {
     return (
         <div>
             {/* Filter Tags */}
-            <div className="flex flex-wrap gap-3 mb-8 justify-center">
+            <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8 justify-center px-2">
                 <button
                     onClick={() => setSelectedTag(null)}
                     className={clsx(
-                        'px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105',
+                        'px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 hover:scale-105',
                         !selectedTag
                             ? 'bg-gradient-to-r from-sky-500 to-purple-600 text-white shadow-lg shadow-sky-500/25'
                             : 'glass text-slate-300 hover:text-white hover:bg-white/10'
@@ -105,7 +105,7 @@ export default function ProjectGallery() {
                         key={tag}
                         onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
                         className={clsx(
-                            'px-4 py-2 rounded-full font-medium text-sm capitalize transition-all duration-300 hover:scale-105',
+                            'px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-medium text-xs sm:text-sm capitalize transition-all duration-300 hover:scale-105',
                             selectedTag === tag
                                 ? 'bg-gradient-to-r from-sky-500 to-purple-600 text-white shadow-lg shadow-sky-500/25'
                                 : 'glass text-slate-300 hover:text-white hover:bg-white/10'
@@ -118,7 +118,7 @@ export default function ProjectGallery() {
             </div>
 
             {/* Projects Grid */}
-            <div ref={containerRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div ref={containerRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
                 {filteredProjects.map((project) => (
                     <TiltCard
                         key={project.id}
@@ -129,7 +129,7 @@ export default function ProjectGallery() {
                     >
                         <article className="card group cursor-pointer h-full">
                             {/* Project Image Placeholder */}
-                            <div className="relative h-40 mb-4 rounded-xl overflow-hidden bg-gradient-to-br from-sky-500/20 via-purple-500/20 to-cyan-500/20">
+                            <div className="relative h-32 sm:h-36 md:h-40 mb-3 sm:mb-4 rounded-lg sm:rounded-xl overflow-hidden bg-gradient-to-br from-sky-500/20 via-purple-500/20 to-cyan-500/20">
                                 <div className="absolute inset-0 flex items-center justify-center">
                                     <span className="text-4xl opacity-50 group-hover:scale-125 transition-transform duration-500">
                                         {project.tags.includes('three.js') || project.tags.includes('r3f') ? '🎮' :
@@ -176,10 +176,10 @@ export default function ProjectGallery() {
                             </div>
 
                             {/* Project Info */}
-                            <h3 className="font-semibold text-lg text-white mb-2 group-hover:text-sky-400 transition-colors duration-300">
+                            <h3 className="font-semibold text-base sm:text-lg text-white mb-1.5 sm:mb-2 group-hover:text-sky-400 transition-colors duration-300">
                                 {project.title}
                             </h3>
-                            <p className="text-slate-400 text-sm leading-relaxed mb-4">
+                            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
                                 {project.description}
                             </p>
 
