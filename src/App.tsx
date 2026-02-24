@@ -26,22 +26,47 @@ export default function App() {
     return 'dark';
   });
 
-  // Handle loading animation
+  // Handle loading state
   useEffect(() => {
-    // Show loader for 2.5 seconds, then fade out
-    const loadingTimer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2500);
+    const handleLoad = () => {
+      // Small buffer for animations to initialize
+      setTimeout(() => {
+        setIsLoading(false);
+        setTimeout(() => setShowContent(true), 500);
+      }, 800);
+    };
 
-    // After loader fades out, show content
-    const contentTimer = setTimeout(() => {
-      setShowContent(true);
-    }, 3000);
+    if (document.readyState === 'complete') {
+      handleLoad();
+    } else {
+      window.addEventListener('load', handleLoad);
+    }
+
+    // Safety timeout to ensure content is shown even if window load takes too long
+    const safetyTimeout = setTimeout(() => {
+      setIsLoading(false);
+      setTimeout(() => setShowContent(true), 500);
+    }, 3500);
 
     return () => {
-      clearTimeout(loadingTimer);
-      clearTimeout(contentTimer);
+      window.removeEventListener('load', handleLoad);
+      clearTimeout(safetyTimeout);
     };
+  }, []);
+
+  // Applied theme and scroll progress
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollHeight > 0) {
+        setScrollProgress((window.scrollY / scrollHeight) * 100);
+      }
+    };
+
+    window.addEventListener('scroll', updateScrollProgress);
+    return () => window.removeEventListener('scroll', updateScrollProgress);
   }, []);
 
   // Apply theme class to document
@@ -57,7 +82,11 @@ export default function App() {
 
   return (
     <>
-      {/* Loading Splash Screen */}
+      {/* Scroll Progress Bar */}
+      <div
+        className="fixed top-0 left-0 h-1 z-[110] bg-gradient-to-r from-sky-400 via-purple-500 to-cyan-400 transition-all duration-200"
+        style={{ width: `${scrollProgress}%` }}
+      />
       <div
         className={`fixed inset-0 z-[100] flex items-center justify-center bg-slate-50 dark:bg-slate-950 transition-opacity duration-700 ${isLoading ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
@@ -84,14 +113,23 @@ export default function App() {
           </section>
 
           {/* Projects Section */}
-          <section id="projects" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-[var(--max-width)] mx-auto">
+          <section id="projects" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            {/* Background Text Decoration */}
+            <div className="absolute top-10 left-1/2 -translate-x-1/2 text-[10rem] font-bold text-white/[0.02] select-none pointer-events-none whitespace-nowrap hidden lg:block">
+              PORTFOLIO
+            </div>
+
+            <div className="max-w-[var(--max-width)] mx-auto relative z-10">
               <AnimatedSection animation="fadeUp">
-                <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                  <h2 className="section-heading mb-3 sm:mb-4">Featured Projects</h2>
-                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
-                    A collection of projects showcasing my skills in web development,
-                    3D graphics, and creative problem-solving.
+                <div className="text-center mb-12 sm:mb-16 md:mb-20">
+                  <div className="inline-block px-4 py-1.5 mb-4 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-widest">
+                    My Work
+                  </div>
+                  <h2 className="section-heading mb-4 text-4xl sm:text-5xl md:text-6xl">Featured Projects</h2>
+                  <div className="w-20 h-1.5 bg-gradient-to-r from-sky-500 to-purple-500 mx-auto rounded-full mb-6" />
+                  <p className="text-slate-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-4 leading-relaxed">
+                    A collection of high-impact projects where code meets creativity.
+                    From 3D visualizations to AI-powered solutions.
                   </p>
                 </div>
               </AnimatedSection>

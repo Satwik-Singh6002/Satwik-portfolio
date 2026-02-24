@@ -1,216 +1,153 @@
-import { useMemo, useState, useRef, useEffect } from 'react';
-import { projects } from '../data/projects';
-import clsx from 'clsx';
-import TiltCard from './TiltCard';
+import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
+import { projects } from '../data/projects';
+import TiltCard from './TiltCard';
 
 export default function ProjectGallery() {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const [hasAnimated, setHasAnimated] = useState(false);
+    const gridRef = useRef<HTMLDivElement>(null);
 
-    const allTags = useMemo(() => {
-        const tagSet = new Set<string>();
-        projects.forEach(project => project.tags.forEach(tag => tagSet.add(tag)));
-        return Array.from(tagSet).sort();
-    }, []);
+    // Filter projects logic (removed category filtering to show all)
+    const filteredProjects = projects;
 
-    const [selectedTag, setSelectedTag] = useState<string | null>(null);
-
-    const filteredProjects = selectedTag
-        ? projects.filter(project => project.tags.includes(selectedTag))
-        : projects;
-
-    // Animate cards on scroll into view
+    // Entrance animation for project cards
     useEffect(() => {
-        const container = containerRef.current;
-        if (!container || hasAnimated) return;
+        if (!gridRef.current) return;
 
+        const cards = gridRef.current.children;
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setHasAnimated(true);
-                    const cards = container.querySelectorAll('.project-card');
                     gsap.fromTo(
                         cards,
                         {
                             opacity: 0,
-                            y: 60,
-                            scale: 0.9,
-                            rotateX: 15
+                            y: 40,
+                            scale: 0.95
                         },
                         {
                             opacity: 1,
                             y: 0,
                             scale: 1,
-                            rotateX: 0,
-                            duration: 0.8,
+                            duration: 0.6,
                             stagger: 0.1,
-                            ease: 'power3.out'
+                            ease: 'power3.out',
+                            clearProps: 'all'
                         }
                     );
+                    observer.unobserve(gridRef.current!);
                 }
             },
             { threshold: 0.1 }
         );
 
-        // Set initial state for cards
-        const cards = container.querySelectorAll('.project-card');
-        gsap.set(cards, { opacity: 0, y: 60, scale: 0.9, rotateX: 15 });
-
-        observer.observe(container);
+        observer.observe(gridRef.current);
         return () => observer.disconnect();
-    }, [hasAnimated, filteredProjects]);
-
-    // Re-animate when filter changes
-    useEffect(() => {
-        if (!containerRef.current) return;
-
-        const cards = containerRef.current.querySelectorAll('.project-card');
-        gsap.fromTo(
-            cards,
-            {
-                opacity: 0,
-                y: 30,
-                scale: 0.95
-            },
-            {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.5,
-                stagger: 0.08,
-                ease: 'power2.out'
-            }
-        );
-    }, [selectedTag]);
+    }, [filteredProjects]);
 
     return (
-        <div>
-            {/* Filter Tags */}
-            <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8 justify-center px-2">
-                <button
-                    onClick={() => setSelectedTag(null)}
-                    className={clsx(
-                        'px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 hover:scale-105',
-                        !selectedTag
-                            ? 'bg-gradient-to-r from-sky-500 to-purple-600 text-white shadow-lg shadow-sky-500/25'
-                            : 'glass text-slate-300 hover:text-white hover:bg-white/10'
-                    )}
-                    aria-pressed={!selectedTag}
-                >
-                    All Projects
-                </button>
-                {allTags.map((tag) => (
-                    <button
-                        key={tag}
-                        onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
-                        className={clsx(
-                            'px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-medium text-xs sm:text-sm capitalize transition-all duration-300 hover:scale-105',
-                            selectedTag === tag
-                                ? 'bg-gradient-to-r from-sky-500 to-purple-600 text-white shadow-lg shadow-sky-500/25'
-                                : 'glass text-slate-300 hover:text-white hover:bg-white/10'
-                        )}
-                        aria-pressed={selectedTag === tag}
-                    >
-                        {tag}
-                    </button>
-                ))}
-            </div>
+        <div className="space-y-12">
+            <div
+                ref={gridRef}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+            >
+                {filteredProjects.map((project, index) => {
+                    const projectTheme = project.color || 'sky';
+                    const number = index + 1;
 
-            {/* Projects Grid */}
-            <div ref={containerRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
-                {filteredProjects.map((project) => (
-                    <TiltCard
-                        key={project.id}
-                        className="project-card"
-                        intensity={12}
-                        glareEnabled={true}
-                        scale={1.03}
-                    >
-                        <article className="card group cursor-pointer h-full">
-                            {/* Project Image Placeholder */}
-                            <div className="relative h-32 sm:h-36 md:h-40 mb-3 sm:mb-4 rounded-lg sm:rounded-xl overflow-hidden bg-gradient-to-br from-sky-500/20 via-purple-500/20 to-cyan-500/20">
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <span className="text-4xl opacity-50 group-hover:scale-125 transition-transform duration-500">
-                                        {project.tags.includes('three.js') || project.tags.includes('r3f') ? '🎮' :
-                                            project.tags.includes('ai') ? '🤖' :
-                                                project.tags.includes('react') ? '⚛️' : '💼'}
-                                    </span>
+                    return (
+                        <TiltCard key={project.id} intensity={10} glareEnabled={true}>
+                            <div
+                                onClick={() => project.demo && window.open(project.demo, '_blank')}
+                                className="group h-full card overflow-hidden flex flex-col relative cursor-pointer"
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`View project details for ${project.title}`}
+                            >
+                                {/* Decorative themed glow */}
+                                <div className={`absolute -top-20 -right-20 w-40 h-40 rounded-full blur-[80px] opacity-0 group-hover:opacity-30 transition-opacity duration-700 bg-${projectTheme}-500`} />
+
+                                {/* Project Header Area (Image placeholder/Abstract background) */}
+                                <div className="relative h-48 sm:h-52 md:h-56 bg-slate-900 overflow-hidden">
+                                    {/* Project Number Indicator */}
+                                    <div className="absolute top-4 right-6 text-6xl font-black text-white/[0.04] group-hover:text-white/[0.08] transition-colors italic select-none">
+                                        0{number}
+                                    </div>
+
+                                    {/* Abstract background pattern */}
+                                    <div className="absolute inset-0 opacity-20 pointer-events-none">
+                                        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                                        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)', backgroundSize: '24px 24px' }} />
+                                    </div>
+
+                                    {/* Project Content Previews (Icons/Tech Labels) */}
+                                    <div className="absolute inset-0 flex items-center justify-center p-6 transition-transform duration-700 group-hover:scale-110">
+                                        <div className={`text-6xl sm:text-7xl opacity-30 group-hover:opacity-60 transition-all duration-500 filter blur-[1px] group-hover:blur-0`}>
+                                            {project.tags.includes('react') ? '⚛️' :
+                                                project.tags.includes('three.js') ? '🎮' :
+                                                    project.tags.includes('ai') ? '🤖' : '💻'}
+                                        </div>
+                                    </div>
+
+                                    {/* Hover Overlay with functional buttons */}
+                                    <div className="absolute inset-0 bg-slate-950/80 opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col items-center justify-center backdrop-blur-md z-10 translate-y-4 group-hover:translate-y-0">
+                                        <div className="flex flex-col gap-3 w-40 sm:w-48">
+                                            {project.demo && (
+                                                <a
+                                                    href={project.demo}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    className={`px-5 py-2.5 rounded-xl text-white font-bold text-center text-sm transition-all hover:scale-105 shadow-xl bg-gradient-to-r from-${projectTheme}-500 to-${projectTheme}-600 active:scale-95 flex items-center justify-center gap-2`}
+                                                >
+                                                    <span>Live Demo</span>
+                                                    <span>🚀</span>
+                                                </a>
+                                            )}
+                                            {project.repo && (
+                                                <a
+                                                    href={project.repo}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-center text-sm transition-all border border-white/10 active:scale-95 flex items-center justify-center gap-2"
+                                                >
+                                                    <span>View Code</span>
+                                                    <span>📂</span>
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
 
-                                {/* Animated gradient overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-r from-sky-500/10 via-purple-500/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                                    style={{
-                                        backgroundSize: '200% 200%',
-                                        animation: 'gradient 3s ease infinite'
-                                    }}
-                                />
+                                {/* Project Details Content */}
+                                <div className="p-5 sm:p-6 flex flex-col flex-grow relative z-10">
+                                    <div className="flex justify-between items-start mb-2 sm:mb-3">
+                                        <h3 className={`text-xl sm:text-2xl font-bold bg-gradient-to-r from-${projectTheme}-400 to-${projectTheme}-600 bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all duration-500`}>
+                                            {project.title}
+                                        </h3>
+                                    </div>
 
-                                {/* Overlay on hover */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end p-4">
-                                    <div className="flex gap-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                        {project.demo && (
-                                            <a
-                                                href={project.demo}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="px-3 py-1.5 bg-sky-500 text-white text-sm rounded-lg hover:bg-sky-400 transition-all duration-300 hover:scale-105 shadow-lg shadow-sky-500/25"
-                                                onClick={(e) => e.stopPropagation()}
+                                    <p className="text-sm sm:text-base text-slate-400 mb-4 sm:mb-5 line-clamp-3 leading-relaxed">
+                                        {project.description}
+                                    </p>
+
+                                    {/* Technical Stack Tags */}
+                                    <div className="mt-auto flex flex-wrap gap-2">
+                                        {project.tags.map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded bg-slate-800/50 text-slate-400 border border-white/5 group-hover:border-white/20 transition-colors"
                                             >
-                                                Live Demo
-                                            </a>
-                                        )}
-                                        {project.repo && (
-                                            <a
-                                                href={project.repo}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="px-3 py-1.5 bg-white/10 text-white text-sm rounded-lg hover:bg-white/20 transition-all duration-300 hover:scale-105"
-                                                onClick={(e) => e.stopPropagation()}
-                                            >
-                                                Code
-                                            </a>
-                                        )}
+                                                {tag}
+                                            </span>
+                                        ))}
                                     </div>
                                 </div>
                             </div>
-
-                            {/* Project Info */}
-                            <h3 className="font-semibold text-base sm:text-lg text-white mb-1.5 sm:mb-2 group-hover:text-sky-400 transition-colors duration-300">
-                                {project.title}
-                            </h3>
-                            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
-                                {project.description}
-                            </p>
-
-                            {/* Tags */}
-                            <div className="flex flex-wrap gap-2 mt-auto">
-                                {project.tags.map((tag) => (
-                                    <span
-                                        key={tag}
-                                        className="px-2.5 py-1 text-xs font-medium rounded-full bg-white/5 text-slate-400 border border-white/10 hover:bg-sky-500/20 hover:text-sky-300 hover:border-sky-500/30 transition-all duration-300"
-                                    >
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </article>
-                    </TiltCard>
-                ))}
+                        </TiltCard>
+                    );
+                })}
             </div>
-
-            {/* Empty State */}
-            {filteredProjects.length === 0 && (
-                <div className="text-center py-12">
-                    <p className="text-slate-400 text-lg">No projects found with this filter.</p>
-                    <button
-                        onClick={() => setSelectedTag(null)}
-                        className="mt-4 text-sky-400 hover:text-sky-300 transition-colors"
-                    >
-                        Clear filter
-                    </button>
-                </div>
-            )}
         </div>
     );
 }

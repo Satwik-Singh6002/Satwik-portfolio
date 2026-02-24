@@ -169,8 +169,8 @@ export default function TubesCursor() {
       `}</style>
 
             {/* Hero Content Overlay */}
-            <div className="relative z-10 mx-auto max-w-7xl px-4 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-12 md:pt-32 md:pb-20 lg:px-8 min-h-screen flex flex-col justify-center pointer-events-none">
-                <div className="grid grid-cols-1 gap-8 sm:gap-10 md:gap-12 lg:grid-cols-12 lg:gap-8 items-center">
+            <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 md:px-16 pt-20 pb-8 min-h-screen flex flex-col justify-center pointer-events-none">
+                <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-20 items-center">
 
                     {/* --- LEFT COLUMN --- */}
                     <div className="lg:col-span-7 flex flex-col justify-center space-y-8">
