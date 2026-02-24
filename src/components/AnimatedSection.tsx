@@ -25,9 +25,19 @@ function AnimatedSection({
         const element = ref.current;
         if (!element || hasAnimated.current) return;
 
+        // Check for reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         // Initial state based on animation type
         const initialState: gsap.TweenVars = { opacity: 0 };
         const finalState: gsap.TweenVars = { opacity: 1, delay, duration, ease: 'power3.out' };
+
+        if (prefersReducedMotion) {
+            // Simplify animation for reduced motion
+            gsap.set(element, { opacity: 1 });
+            hasAnimated.current = true;
+            return;
+        }
 
         switch (animation) {
             case 'fadeUp':

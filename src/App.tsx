@@ -56,6 +56,15 @@ export default function App() {
 
   // Applied theme and scroll progress
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
 
   useEffect(() => {
     const updateScrollProgress = () => {
@@ -65,7 +74,7 @@ export default function App() {
       }
     };
 
-    window.addEventListener('scroll', updateScrollProgress);
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
     return () => window.removeEventListener('scroll', updateScrollProgress);
   }, []);
 
@@ -97,9 +106,11 @@ export default function App() {
       {/* Main Content */}
       <div className={`min-h-screen antialiased text-white transition-opacity duration-1000 ${showContent ? "opacity-100" : "opacity-0"
         }`}>
-        <Suspense fallback={null}>
-          <FloatingBackground />
-        </Suspense>
+        {!prefersReducedMotion && (
+          <Suspense fallback={null}>
+            <FloatingBackground />
+          </Suspense>
+        )}
 
         {/* Navigation */}
         <DotNavbar theme={theme} setTheme={setTheme} />

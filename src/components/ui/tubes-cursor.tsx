@@ -54,6 +54,9 @@ export default function TubesCursor() {
 
     // This effect runs once when the component mounts
     useEffect(() => {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) return;
+
         const initTimer = setTimeout(() => {
             // @ts-ignore
             import('https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js')
