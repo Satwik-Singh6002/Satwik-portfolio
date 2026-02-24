@@ -1,122 +1,170 @@
 import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Database, Palette, Layout } from 'lucide-react';
 import TiltCard from './TiltCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const coreSkills = [
-    { name: 'Chess', level: 90, icon: '♟️', desc: 'Strategic thinking, pattern recognition & focused problem solving.' },
-    { name: 'Front-End Development', level: 85, icon: '💻', desc: 'Crafting responsive, performant, and accessible user interfaces.' },
-    { name: 'Mathematics', level: 88, icon: '📐', desc: 'Strong analytical foundation and logical reasoning capabilities.' }
+const skillCategories = [
+    {
+        id: 'frontend',
+        title: 'Frontend Mastery',
+        icon: <Layout className="w-6 h-6 text-sky-400" />,
+        skills: [
+            { name: 'React', level: 90, color: 'sky' },
+            { name: 'TypeScript', level: 85, color: 'blue' },
+            { name: 'Tailwind CSS', level: 95, color: 'cyan' },
+            { name: 'Next.js', level: 80, color: 'slate' }
+        ]
+    },
+    {
+        id: 'backend',
+        title: 'Backend & Logic',
+        icon: <Database className="w-6 h-6 text-purple-400" />,
+        skills: [
+            { name: 'Python', level: 85, color: 'purple' },
+            { name: 'Node.js', level: 75, color: 'emerald' },
+            { name: 'PostgreSQL', level: 70, color: 'indigo' },
+            { name: 'REST APIs', level: 88, color: 'rose' }
+        ]
+    },
+    {
+        id: 'tools',
+        title: 'Tools & Creative',
+        icon: <Palette className="w-6 h-6 text-amber-400" />,
+        skills: [
+            { name: 'GSAP / R3F', level: 82, color: 'amber' },
+            { name: 'Git / GitHub', level: 90, color: 'orange' },
+            { name: 'Figma', level: 75, color: 'pink' },
+            { name: 'Docker', level: 65, color: 'blue' }
+        ]
+    }
 ];
 
-const techStack = [
-    { name: 'HTML5', icon: '/tech/html.svg' },
-    { name: 'CSS3', icon: '/tech/css.svg' },
-    { name: 'JavaScript', icon: '/tech/js.svg' },
-    { name: 'React', icon: '/tech/react.svg' },
-    { name: 'Python', icon: '/tech/python.svg' },
-    { name: 'GSAP', icon: '/tech/gsap.svg' },
-    { name: 'Tailwind', icon: '/tech/tailwind.svg' },
-    { name: 'Git', icon: '/tech/git.svg' }
+const specializedSkills = [
+    { name: 'Strategic Chess', icon: '♟️', desc: 'Advanced pattern recognition and tactical decision-making.', color: 'sky' },
+    { name: 'UI/UX Design', icon: '🎨', desc: 'Crafting pixel-perfect, accessible, and high-conversion interfaces.', color: 'purple' },
+    { name: 'Problem Solving', icon: '🧠', desc: 'Analyzing complex architectures and debuging with precision.', color: 'emerald' }
 ];
 
 export default function SkillsSection() {
-    const sectionRef = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (!sectionRef.current) return;
+        if (!containerRef.current) return;
 
-        const skillBars = sectionRef.current.querySelectorAll('.skill-bar-inner');
+        const skillBars = containerRef.current.querySelectorAll('.skill-progress');
+        const cards = containerRef.current.querySelectorAll('.skill-category-card');
 
+        // Animate Cards
+        gsap.fromTo(cards,
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: 'top 80%'
+                }
+            }
+        );
+
+        // Animate Bars
         skillBars.forEach((bar) => {
             const level = (bar as HTMLElement).dataset.level;
-
-            ScrollTrigger.create({
-                trigger: bar,
-                start: 'top 95%',
-                onEnter: () => {
-                    gsap.to(bar, {
-                        width: `${level}%`,
-                        duration: 1.5,
-                        ease: 'power3.out'
-                    });
+            gsap.fromTo(bar,
+                { width: '0%', opacity: 0 },
+                {
+                    width: `${level}%`,
+                    opacity: 1,
+                    duration: 1.5,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: bar,
+                        start: 'top 90%'
+                    }
                 }
-            });
+            );
         });
     }, []);
 
     return (
-        <div ref={sectionRef}>
-            {/* Core Strengths */}
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-8 sm:mb-10 text-center flex items-center justify-center gap-3">
-                <span className="text-sky-400">⚡</span>
-                Core Strengths
-            </h3>
+        <div ref={containerRef} className="space-y-24">
+            {/* 1. Specialized High-Level Skills (Visual Grid) */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {specializedSkills.map((skill, idx) => (
+                    <TiltCard key={idx} intensity={12} glareEnabled>
+                        <div className="card group p-8 flex flex-col items-center text-center relative overflow-hidden h-full">
+                            {/* Animated Background Pulse */}
+                            <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full blur-[80px] opacity-10 group-hover:opacity-30 transition-opacity bg-${skill.color}-500`} />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-20">
-                {coreSkills.map((skill, index) => (
-                    <TiltCard key={index} intensity={10}>
-                        <div className="h-full card p-6 sm:p-8 flex flex-col items-center text-center group">
-                            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-800 flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-500 ring-1 ring-white/10 group-hover:ring-sky-500/30">
+                            <div className="w-20 h-20 rounded-3xl bg-slate-950 flex items-center justify-center text-5xl mb-8 group-hover:scale-110 transition-transform duration-500 ring-1 ring-white/5 shadow-2xl group-hover:ring-sky-500/30">
                                 {skill.icon}
                             </div>
-                            <h4 className="text-xl font-bold text-white mb-3 group-hover:text-sky-400 transition-colors">
+
+                            <h4 className="text-2xl font-bold text-white mb-4 group-hover:gradient-text transition-all">
                                 {skill.name}
                             </h4>
-                            <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+
+                            <p className="text-slate-400 text-sm leading-relaxed">
                                 {skill.desc}
                             </p>
-                            <div className="w-full mt-auto">
-                                <div className="flex justify-between items-center mb-2">
-                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Proficiency</span>
-                                    <span className="text-xs font-bold text-sky-400">{skill.level}%</span>
-                                </div>
-                                <div className="h-2 bg-slate-800 rounded-full overflow-hidden p-0.5 ring-1 ring-white/5">
-                                    <div
-                                        className="skill-bar-inner h-full bg-gradient-to-r from-sky-500 via-purple-500 to-cyan-500 rounded-full relative"
-                                        data-level={skill.level}
-                                        style={{ width: '0%' }}
-                                    >
-                                        <div className="absolute inset-0 bg-white/20 animate-shimmer" />
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </TiltCard>
                 ))}
             </div>
 
-            {/* Technical Stack */}
-            <div className="relative py-12 px-6 sm:px-12 rounded-3xl glass overflow-hidden border border-white/5">
-                <div className="absolute inset-0 bg-gradient-to-r from-sky-500/5 via-transparent to-purple-500/5" />
-
-                <h3 className="text-xl font-bold text-white/50 uppercase tracking-[0.2em] mb-12 text-center relative z-10">
-                    Technical Stack
-                </h3>
-
-                <div className="flex flex-wrap justify-center gap-6 sm:gap-10 md:gap-16 relative z-10">
-                    {techStack.map((tech, index) => (
-                        <div
-                            key={index}
-                            className="group flex flex-col items-center gap-3 transition-transform duration-300 hover:-translate-y-2"
-                        >
-                            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-slate-900 border border-white/5 p-3 sm:p-4 group-hover:border-sky-500/30 group-hover:shadow-[0_0_20px_rgba(14,165,233,0.1)] transition-all flex items-center justify-center">
-                                {/* Use text/emoji placeholders if actual icons are missing, or a themed div */}
-                                <span className="text-2xl sm:text-3xl filter grayscale group-hover:grayscale-0 transition-all">
-                                    {tech.name === 'HTML5' ? '📄' :
-                                        tech.name === 'CSS3' ? '🎨' :
-                                            tech.name === 'JavaScript' ? '⚡' :
-                                                tech.name === 'React' ? '⚛️' :
-                                                    tech.name === 'Python' ? '🐍' :
-                                                        tech.name === 'GSAP' ? '🎞️' :
-                                                            tech.name === 'Tailwind' ? '🌊' : '📦'}
-                                </span>
+            {/* 2. Categorized Skill Mastery */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {skillCategories.map((cat) => (
+                    <div key={cat.id} className="skill-category-card space-y-8 bg-slate-900/40 p-8 rounded-[2.5rem] border border-white/5 hover:border-white/10 transition-all group">
+                        <div className="flex items-center gap-4 mb-2">
+                            <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                {cat.icon}
                             </div>
-                            <span className="text-xs font-bold text-slate-500 uppercase tracking-widest group-hover:text-white transition-colors">
-                                {tech.name}
-                            </span>
+                            <h4 className="text-xl font-bold text-white tracking-tight">{cat.title}</h4>
+                        </div>
+
+                        <div className="space-y-6">
+                            {cat.skills.map((skill) => (
+                                <div key={skill.name} className="space-y-2">
+                                    <div className="flex justify-between items-end">
+                                        <span className="text-sm font-medium text-slate-300">{skill.name}</span>
+                                        <span className="text-xs font-bold text-sky-400/80">{skill.level}%</span>
+                                    </div>
+                                    <div className="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden p-[1px]">
+                                        <div
+                                            className={`skill-progress h-full rounded-full bg-gradient-to-r from-sky-400 to-purple-500 relative`}
+                                            data-level={skill.level}
+                                        >
+                                            <div className="absolute inset-0 bg-white/20 animate-shimmer" />
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            {/* 3. Tech Badge Cloud (Simplified & Premium) */}
+            <div className="relative py-16 px-8 rounded-[3rem] overflow-hidden border border-white/5 bg-[#0a0a1a]">
+                <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(14,165,233,0.05),transparent)] pointer-events-none" />
+
+                <h5 className="text-sm font-black text-slate-600 uppercase tracking-[0.5em] text-center mb-12">
+                    Industry Standard Stack
+                </h5>
+
+                <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+                    {['React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'Three.js', 'Framer Motion', 'Tailwind', 'Git', 'Docker', 'PostgreSQL', 'Figma'].map((tech) => (
+                        <div
+                            key={tech}
+                            className="px-6 py-3 rounded-2xl bg-white/5 border border-white/10 text-slate-400 text-sm font-bold hover:scale-110 hover:bg-white/10 hover:text-white hover:border-sky-500/30 transition-all cursor-default select-none shadow-xl"
+                        >
+                            {tech}
                         </div>
                     ))}
                 </div>

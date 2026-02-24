@@ -1,5 +1,9 @@
 import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
 import TypingText from '../TypingText';
+
+// @ts-ignore
+window.THREE = THREE;
 import {
     ArrowRight,
     Target,
@@ -54,20 +58,21 @@ export default function TubesCursor() {
 
     // This effect runs once when the component mounts
     useEffect(() => {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) return;
-
         const initTimer = setTimeout(() => {
             // @ts-ignore
             import('https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js')
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                .then((module: any) => {
-                    const TubesCursor = module.default;
+                .then((module) => {
+                    // Try different ways the library might be exported, including global window
+                    // @ts-ignore
+                    const TubesCursorLib = module.default || window.TubesCursor || module.TubesCursor || (typeof module === 'function' ? module : null);
 
-                    // Ensure the canvas element is still available before initializing
+                    if (!TubesCursorLib) {
+                        console.error("TubesCursor library not found in module or window");
+                        return;
+                    }
+
                     if (canvasRef.current) {
-                        // Initialize the TubesCursor animation
-                        const app = TubesCursor(canvasRef.current, {
+                        const app = TubesCursorLib(canvasRef.current, {
                             tubes: {
                                 colors: ["#5e72e4", "#8965e0", "#f5365c"],
                                 lights: {
@@ -76,17 +81,17 @@ export default function TubesCursor() {
                                 }
                             }
                         });
-                        // Store the instance in our ref for later use
                         appRef.current = app;
+
+                        // Force a resize event to ensure Three.js renders correctly
+                        window.dispatchEvent(new Event('resize'));
                     }
                 })
-                .catch((err: unknown) => console.error("Failed to load TubesCursor module:", err));
-        }, 100); // 100ms delay to allow for DOM rendering
+                .catch((err) => console.error("Failed to load TubesCursor module:", err));
+        }, 500);
 
-        // Cleanup function to dispose of the animation and clear the timeout
         return () => {
             clearTimeout(initTimer);
-            // Check if app was initialized and has a dispose method before calling
             if (appRef.current && typeof appRef.current.dispose === 'function') {
                 appRef.current.dispose();
             }
@@ -117,7 +122,7 @@ export default function TubesCursor() {
         // Main container with full-screen styles and click handler
         <div
             onClick={handleClick}
-            className="relative w-full text-white overflow-hidden font-sans min-h-screen bg-black cursor-pointer"
+            className="relative w-full text-white overflow-hidden font-sans min-h-screen cursor-pointer"
         >
             {/* Canvas element for the animation, positioned behind everything else */}
             <canvas ref={canvasRef} className="absolute inset-0 z-0 w-full h-full" />
@@ -241,11 +246,11 @@ export default function TubesCursor() {
                         {/* Quick Stats Row */}
                         <div className="animate-fade-in delay-500 flex flex-wrap gap-8 pt-4">
                             <div className="flex flex-col">
-                                <span className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">50+</span>
+                                <span className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">4+</span>
                                 <span className="text-xs uppercase tracking-wider text-blue-300/60">Projects</span>
                             </div>
                             <div className="flex flex-col">
-                                <span className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">4</span>
+                                <span className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">5+</span>
                                 <span className="text-xs uppercase tracking-wider text-blue-300/60">Certifications</span>
                             </div>
                             <div className="flex flex-col">
@@ -270,7 +275,7 @@ export default function TubesCursor() {
                                         <Target className="h-6 w-6 sm:h-7 sm:w-7 text-blue-300" />
                                     </div>
                                     <div>
-                                        <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white">50+</div>
+                                        <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white">4+</div>
                                         <div className="text-xs sm:text-sm text-blue-300/80">Projects Completed</div>
                                     </div>
                                 </div>

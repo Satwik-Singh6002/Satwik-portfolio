@@ -1,106 +1,110 @@
 import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects } from '../data/projects';
 import TiltCard from './TiltCard';
+import { Github, Code2, Rocket, ArrowUpRight } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function ProjectGallery() {
     const gridRef = useRef<HTMLDivElement>(null);
 
-    // Filter projects logic (removed category filtering to show all)
-    const filteredProjects = projects;
-
-    // Entrance animation for project cards
     useEffect(() => {
         if (!gridRef.current) return;
 
-        const cards = gridRef.current.children;
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    gsap.fromTo(
-                        cards,
-                        {
-                            opacity: 0,
-                            y: 40,
-                            scale: 0.95
-                        },
-                        {
-                            opacity: 1,
-                            y: 0,
-                            scale: 1,
-                            duration: 0.6,
-                            stagger: 0.1,
-                            ease: 'power3.out',
-                            clearProps: 'all'
-                        }
-                    );
-                    observer.unobserve(gridRef.current!);
-                }
-            },
-            { threshold: 0.1 }
-        );
+        const cards = gridRef.current.querySelectorAll('.project-card');
 
-        observer.observe(gridRef.current);
-        return () => observer.disconnect();
-    }, [filteredProjects]);
+        gsap.fromTo(cards,
+            { opacity: 0, scale: 0.9, y: 50 },
+            {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: "back.out(1.2)",
+                scrollTrigger: {
+                    trigger: gridRef.current,
+                    start: 'top 85%',
+                }
+            }
+        );
+    }, []);
 
     return (
         <div className="space-y-12">
             <div
                 ref={gridRef}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-12"
             >
-                {filteredProjects.map((project, index) => {
+                {projects.map((project, index) => {
                     const projectTheme = project.color || 'sky';
                     const number = index + 1;
 
                     return (
-                        <TiltCard key={project.id} intensity={10} glareEnabled={true}>
-                            <div
-                                onClick={() => project.demo && window.open(project.demo, '_blank')}
-                                className="group h-full card overflow-hidden flex flex-col relative cursor-pointer"
-                                role="button"
-                                tabIndex={0}
-                                aria-label={`View project details for ${project.title}`}
-                            >
-                                {/* Decorative themed glow */}
-                                <div className={`absolute -top-20 -right-20 w-40 h-40 rounded-full blur-[80px] opacity-0 group-hover:opacity-30 transition-opacity duration-700 bg-${projectTheme}-500`} />
+                        <div key={project.id} className="project-card group">
+                            <TiltCard intensity={8} glareEnabled={true}>
+                                <div className="relative h-[450px] sm:h-[500px] rounded-[2.5rem] overflow-hidden bg-slate-950 border border-white/5 group-hover:border-white/20 transition-all duration-500 shadow-2xl">
 
-                                {/* Project Header Area (Image placeholder/Abstract background) */}
-                                <div className="relative h-48 sm:h-52 md:h-56 bg-slate-900 overflow-hidden">
-                                    {/* Project Number Indicator */}
-                                    <div className="absolute top-4 right-6 text-6xl font-black text-white/[0.04] group-hover:text-white/[0.08] transition-colors italic select-none">
-                                        0{number}
+                                    {/* Project Image / Visual Area */}
+                                    <div className="absolute inset-0 z-0">
+                                        {project.image ? (
+                                            <div className="relative w-full h-full">
+                                                <img
+                                                    src={project.image}
+                                                    alt={project.title}
+                                                    className="w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-1000 grayscale group-hover:grayscale-0"
+                                                />
+                                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+                                            </div>
+                                        ) : (
+                                            <div className="w-full h-full bg-slate-900 flex items-center justify-center">
+                                                <Code2 className="w-32 h-32 text-white/5" />
+                                            </div>
+                                        )}
                                     </div>
 
-                                    {/* Abstract background pattern */}
-                                    <div className="absolute inset-0 opacity-20 pointer-events-none">
-                                        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                                        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)', backgroundSize: '24px 24px' }} />
-                                    </div>
-
-                                    {/* Project Content Previews (Icons/Tech Labels) */}
-                                    <div className="absolute inset-0 flex items-center justify-center p-6 transition-transform duration-700 group-hover:scale-110">
-                                        <div className={`text-6xl sm:text-7xl opacity-30 group-hover:opacity-60 transition-all duration-500 filter blur-[1px] group-hover:blur-0`}>
-                                            {project.tags.includes('react') ? '⚛️' :
-                                                project.tags.includes('three.js') ? '🎮' :
-                                                    project.tags.includes('ai') ? '🤖' : '💻'}
+                                    {/* Floating Stats / Tags */}
+                                    <div className="absolute top-8 left-8 z-20 flex flex-col gap-3">
+                                        <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-white font-mono text-[10px] tracking-widest uppercase">
+                                            <span className={`w-2 h-2 rounded-full bg-${projectTheme}-500 animate-pulse`} />
+                                            Project 0{number}
                                         </div>
                                     </div>
 
-                                    {/* Hover Overlay with functional buttons */}
-                                    <div className="absolute inset-0 bg-slate-950/80 opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col items-center justify-center backdrop-blur-md z-10 translate-y-4 group-hover:translate-y-0">
-                                        <div className="flex flex-col gap-3 w-40 sm:w-48">
+                                    {/* Bottom Content Area */}
+                                    <div className="absolute inset-x-0 bottom-0 p-8 sm:p-10 z-20 space-y-6">
+                                        <div className="space-y-3">
+                                            <h3 className="text-3xl sm:text-4xl font-black text-white leading-tight group-hover:text-glow transition-all duration-500">
+                                                {project.title}
+                                            </h3>
+                                            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-lg">
+                                                {project.description}
+                                            </p>
+                                        </div>
+
+                                        {/* Tech Stack Row */}
+                                        <div className="flex flex-wrap gap-2">
+                                            {project.tags.map(tag => (
+                                                <span key={tag} className="px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold text-slate-400 uppercase tracking-widest group-hover:border-white/20 transition-colors">
+                                                    {tag}
+                                                </span>
+                                            ))}
+                                        </div>
+
+                                        {/* Action Buttons */}
+                                        <div className="flex items-center gap-4 pt-4">
                                             {project.demo && (
                                                 <a
                                                     href={project.demo}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    onClick={(e) => e.stopPropagation()}
-                                                    className={`px-5 py-2.5 rounded-xl text-white font-bold text-center text-sm transition-all hover:scale-105 shadow-xl bg-gradient-to-r from-${projectTheme}-500 to-${projectTheme}-600 active:scale-95 flex items-center justify-center gap-2`}
+                                                    className={`flex items-center gap-3 px-6 py-3 rounded-2xl bg-${projectTheme}-500 hover:bg-${projectTheme}-400 text-white font-black uppercase text-xs tracking-widest transition-all hover:scale-105 active:scale-95 shadow-xl shadow-${projectTheme}-500/20 group/btn`}
                                                 >
-                                                    <span>Live Demo</span>
-                                                    <span>🚀</span>
+                                                    <Rocket className="w-4 h-4" />
+                                                    View Live
+                                                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                                                 </a>
                                             )}
                                             {project.repo && (
@@ -108,45 +112,39 @@ export default function ProjectGallery() {
                                                     href={project.repo}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    onClick={(e) => e.stopPropagation()}
-                                                    className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-center text-sm transition-all border border-white/10 active:scale-95 flex items-center justify-center gap-2"
+                                                    className="flex items-center gap-3 px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black uppercase text-xs tracking-widest transition-all hover:scale-105 active:scale-95 shadow-xl"
                                                 >
-                                                    <span>View Code</span>
-                                                    <span>📂</span>
+                                                    <Github className="w-4 h-4" />
+                                                    Codebase
                                                 </a>
                                             )}
                                         </div>
                                     </div>
-                                </div>
 
-                                {/* Project Details Content */}
-                                <div className="p-5 sm:p-6 flex flex-col flex-grow relative z-10">
-                                    <div className="flex justify-between items-start mb-2 sm:mb-3">
-                                        <h3 className={`text-xl sm:text-2xl font-bold bg-gradient-to-r from-${projectTheme}-400 to-${projectTheme}-600 bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all duration-500`}>
-                                            {project.title}
-                                        </h3>
+                                    {/* Corner Decorative Element */}
+                                    <div className={`absolute top-0 right-0 p-12 text-${projectTheme}-400/20 group-hover:text-${projectTheme}-400/40 transition-colors duration-500`}>
+                                        <Code2 className="w-24 h-24 rotate-12 transform-gpu" />
                                     </div>
 
-                                    <p className="text-sm sm:text-base text-slate-400 mb-4 sm:mb-5 line-clamp-3 leading-relaxed">
-                                        {project.description}
-                                    </p>
-
-                                    {/* Technical Stack Tags */}
-                                    <div className="mt-auto flex flex-wrap gap-2">
-                                        {project.tags.map((tag) => (
-                                            <span
-                                                key={tag}
-                                                className="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded bg-slate-800/50 text-slate-400 border border-white/5 group-hover:border-white/20 transition-colors"
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
                                 </div>
-                            </div>
-                        </TiltCard>
+                            </TiltCard>
+                        </div>
                     );
                 })}
+            </div>
+
+            {/* View More Github Link */}
+            <div className="flex justify-center pt-8">
+                <a
+                    href="https://github.com/Satwik-Singh6002"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 px-10 py-5 rounded-[2rem] bg-slate-900 border border-white/5 hover:border-sky-500/30 text-white font-black uppercase text-sm tracking-[0.3em] transition-all hover:scale-105 group"
+                >
+                    <Github className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+                    Archive of Work
+                    <span className="text-sky-500">→</span>
+                </a>
             </div>
         </div>
     );

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 export default function CursorFollower() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const particles = useRef<{ x: number; y: number; age: number }[]>([]);
+    const particles = useRef<{ x: number; y: number; age: number; color: string }[]>([]);
     const mouse = useRef({ x: 0, y: 0 });
 
     useEffect(() => {
@@ -18,9 +18,11 @@ export default function CursorFollower() {
         window.addEventListener('resize', resize);
         resize();
 
+        const colors = ['#0ea5e9', '#8b5cf6', '#06b6d4', '#10b981', '#f43f5e'];
         const onMouseMove = (e: MouseEvent) => {
             mouse.current = { x: e.clientX, y: e.clientY };
-            particles.current.push({ x: e.clientX, y: e.clientY, age: 0 });
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            particles.current.push({ x: e.clientX, y: e.clientY, age: 0, color });
         };
         window.addEventListener('mousemove', onMouseMove);
 
@@ -36,10 +38,13 @@ export default function CursorFollower() {
             // Draw particles
             particles.current.forEach(p => {
                 const alpha = 1 - p.age / 50;
+                ctx.save();
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, 4 * alpha, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(96, 165, 250, ${alpha})`;
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = p.color;
                 ctx.fill();
+                ctx.restore();
             });
 
             requestAnimationFrame(animate);

@@ -106,7 +106,7 @@ export default function App() {
       {/* Main Content */}
       <div className={`min-h-screen antialiased text-white transition-opacity duration-1000 ${showContent ? "opacity-100" : "opacity-0"
         }`}>
-        {!prefersReducedMotion && (
+        {(showContent && !prefersReducedMotion) && (
           <Suspense fallback={null}>
             <FloatingBackground />
           </Suspense>
@@ -117,7 +117,7 @@ export default function App() {
 
         <main>
           {/* Hero Section */}
-          <section id="hero" aria-label="Hero">
+          <section id="hero" aria-label="Hero" className="relative z-[1] min-h-screen">
             {/* <PortfolioHero /> */}
             <TubesDemo />
 
@@ -157,12 +157,14 @@ export default function App() {
 
             <div className="max-w-[var(--max-width)] mx-auto relative">
               <AnimatedSection animation="fadeUp">
-                <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                  <h2 className="section-heading mb-3 sm:mb-4">About Me</h2>
-                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
-                    The person behind the code - my journey, education, and what drives me.
-                  </p>
+                <div className="inline-block px-4 py-1.5 mb-4 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-bold uppercase tracking-widest">
+                  The Story
                 </div>
+                <h2 className="section-heading mb-4 text-4xl sm:text-5xl">Digital Craftsman</h2>
+                <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto rounded-full mb-6" />
+                <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto px-4 leading-relaxed">
+                  A look into my journey, my core philosophy, and the path that led me to computer science.
+                </p>
               </AnimatedSection>
               <Suspense fallback={<div className="min-h-[400px]" />}>
                 <AboutTimeline />
@@ -174,12 +176,14 @@ export default function App() {
           <section id="skills" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
             <div className="max-w-[var(--max-width)] mx-auto">
               <AnimatedSection animation="fadeUp">
-                <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                  <h2 className="section-heading mb-3 sm:mb-4">Skills & Expertise</h2>
-                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
-                    A blend of technical proficiency and creative thinking that I bring to every project.
-                  </p>
+                <div className="inline-block px-4 py-1.5 mb-4 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+                  Mastery
                 </div>
+                <h2 className="section-heading mb-4 text-4xl sm:text-5xl">Skills & Tech</h2>
+                <div className="w-16 h-1 bg-gradient-to-r from-emerald-500 to-sky-500 mx-auto rounded-full mb-6" />
+                <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto px-4 leading-relaxed">
+                  A blend of technical proficiency and creative thinking that I bring to every project.
+                </p>
               </AnimatedSection>
               <Suspense fallback={<div className="min-h-[400px]" />}>
                 <SkillsSection />
@@ -194,12 +198,14 @@ export default function App() {
 
             <div className="max-w-[var(--max-width)] mx-auto relative">
               <AnimatedSection animation="fadeUp">
-                <div className="text-center mb-8 sm:mb-12 md:mb-16">
-                  <h2 className="section-heading mb-3 sm:mb-4">Get In Touch</h2>
-                  <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-4">
-                    Have a project in mind or want to collaborate? I'd love to hear from you!
-                  </p>
+                <div className="inline-block px-4 py-1.5 mb-4 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-widest text-center">
+                  Call to Action
                 </div>
+                <h2 className="section-heading mb-4 text-4xl sm:text-5xl">Initiate Connection</h2>
+                <div className="w-16 h-1 bg-gradient-to-r from-sky-500 to-purple-500 mx-auto rounded-full mb-6" />
+                <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto px-4 leading-relaxed">
+                  Have a vision you want to bring to life? Let's discuss your project and see how we can collaborate.
+                </p>
               </AnimatedSection>
               <Suspense fallback={<div className="min-h-[400px]" />}>
                 <ContactForm />

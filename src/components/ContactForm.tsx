@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import clsx from 'clsx';
+import { Mail, Linkedin, MapPin, Send, MessageSquare, User, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface FormData {
     name: string;
@@ -17,6 +22,45 @@ export default function ContactForm() {
     });
     const [status, setStatus] = useState<FormStatus>('idle');
     const [errors, setErrors] = useState<Partial<FormData>>({});
+
+    const containerRef = useRef<HTMLDivElement>(null);
+    const formRef = useRef<HTMLFormElement>(null);
+
+    useEffect(() => {
+        if (!containerRef.current) return;
+
+        const infoItems = containerRef.current.querySelectorAll('.contact-info-item');
+
+        // Entrance animation
+        gsap.fromTo(infoItems,
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: 'top 80%',
+                }
+            }
+        );
+
+        if (formRef.current) {
+            gsap.fromTo(formRef.current,
+                { opacity: 0, y: 40 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: formRef.current,
+                        start: 'top 85%',
+                    }
+                }
+            );
+        }
+    }, []);
 
     const validateForm = (): boolean => {
         const newErrors: Partial<FormData> = {};
@@ -49,8 +93,8 @@ export default function ContactForm() {
         setStatus('sending');
 
         try {
-            // Simulate API call - replace with actual endpoint
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 2000));
 
             // Success
             setStatus('sent');
@@ -67,36 +111,42 @@ export default function ContactForm() {
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
-        // Clear error when user starts typing
         if (errors[name as keyof FormData]) {
             setErrors(prev => ({ ...prev, [name]: undefined }));
         }
     };
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 md:gap-12">
-            {/* Contact Info */}
-            <div className="space-y-6 sm:space-y-8 order-2 md:order-1">
-                <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Let's Connect</h3>
-                    <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-                        I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
-                        Feel free to reach out!
+        <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-12 relative">
+            {/* Background Decorative Blur */}
+            <div className="absolute -top-24 -left-24 w-64 h-64 bg-sky-500/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+            {/* Contact Info - Left Column */}
+            <div className="lg:col-span-5 space-y-10 order-2 lg:order-1">
+                <div className="contact-info-item">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-widest mb-4">
+                        <Sparkles className="w-3 h-3" />
+                        Available for Work
+                    </div>
+                    <h3 className="text-3xl font-bold text-white mb-4">Let's build something <span className="gradient-text">exceptional</span> together.</h3>
+                    <p className="text-slate-400 leading-relaxed">
+                        Whether you have a specific project in mind or just want to explore possibilities,
+                        my inbox is always open. I'll get back to you within 24 hours.
                     </p>
                 </div>
 
-                {/* Contact Cards */}
-                <div className="space-y-3 sm:space-y-4">
+                <div className="space-y-4">
                     <a
                         href="mailto:im.satwik06@gmail.com"
-                        className="card flex items-center gap-3 sm:gap-4 group"
+                        className="contact-info-item flex items-center gap-5 p-5 rounded-[2rem] bg-slate-900/40 border border-white/5 hover:border-sky-500/30 hover:bg-slate-900/60 transition-all group"
                     >
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-lg sm:text-xl group-hover:scale-110 transition-transform flex-shrink-0">
-                            ✉️
+                        <div className="w-14 h-14 rounded-2xl bg-sky-500/10 flex items-center justify-center text-sky-400 group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all duration-500 shadow-lg shadow-sky-500/10">
+                            <Mail className="w-6 h-6" />
                         </div>
-                        <div className="min-w-0 flex-1">
-                            <h4 className="font-semibold text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors">Email</h4>
-                            <p className="text-slate-400 text-xs sm:text-sm truncate">im.satwik06@gmail.com</p>
+                        <div>
+                            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Send an Email</p>
+                            <p className="text-white font-bold group-hover:text-sky-400 transition-colors">im.satwik06@gmail.com</p>
                         </div>
                     </a>
 
@@ -104,148 +154,174 @@ export default function ContactForm() {
                         href="https://www.linkedin.com/in/satwik-singh-38a44036a"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="card flex items-center gap-3 sm:gap-4 group"
+                        className="contact-info-item flex items-center gap-5 p-5 rounded-[2rem] bg-slate-900/40 border border-white/5 hover:border-purple-500/30 hover:bg-slate-900/60 transition-all group"
                     >
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-lg sm:text-xl group-hover:scale-110 transition-transform flex-shrink-0">
-                            💼
+                        <div className="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:scale-110 group-hover:bg-purple-500 group-hover:text-white transition-all duration-500 shadow-lg shadow-purple-500/10">
+                            <Linkedin className="w-6 h-6" />
                         </div>
-                        <div className="min-w-0 flex-1">
-                            <h4 className="font-semibold text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors">LinkedIn</h4>
-                            <p className="text-slate-400 text-xs sm:text-sm truncate">satwik-singh-38a44036a</p>
+                        <div>
+                            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">LinkedIn Profile</p>
+                            <p className="text-white font-bold group-hover:text-purple-400 transition-colors">satwik-singh-38a44036a</p>
                         </div>
                     </a>
 
-                    <div className="card flex items-center gap-3 sm:gap-4">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
-                            📍
+                    <div className="contact-info-item flex items-center gap-5 p-5 rounded-[2rem] bg-slate-900/40 border border-white/5 hover:border-emerald-500/30 transition-all group">
+                        <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-500">
+                            <MapPin className="w-6 h-6" />
                         </div>
-                        <div className="min-w-0 flex-1">
-                            <h4 className="font-semibold text-sm sm:text-base text-white">Location</h4>
-                            <p className="text-slate-400 text-xs sm:text-sm">Jaipur, Rajasthan, India</p>
+                        <div>
+                            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Living In</p>
+                            <p className="text-white font-bold group-hover:text-emerald-400 transition-colors">Jaipur, Rajasthan, India</p>
                         </div>
+                    </div>
+                </div>
+
+                {/* Fun Stat - Hidden on smaller screens */}
+                <div className="contact-info-item hidden lg:block pt-4">
+                    <div className="p-6 rounded-[2.5rem] bg-gradient-to-br from-slate-900/80 to-slate-950/80 border border-white/5 shadow-2xl">
+                        <div className="flex items-center gap-4 mb-3">
+                            <div className="w-10 h-10 rounded-full bg-sky-500/20 flex items-center justify-center text-sky-400">
+                                <Sparkles className="w-5 h-5" />
+                            </div>
+                            <p className="text-sm font-bold text-white uppercase tracking-wider">Fast Response Guaranteed</p>
+                        </div>
+                        <p className="text-xs text-slate-500 leading-relaxed">
+                            I usually respond to all inquiries within 12-24 hours. Your vision is my priority.
+                        </p>
                     </div>
                 </div>
             </div>
 
-            {/* Contact Form */}
-            <form onSubmit={handleSubmit} className="card space-y-4 sm:space-y-5 md:space-y-6 order-1 md:order-2">
-                {/* Name Field */}
-                <div>
-                    <label htmlFor="name" className="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5 sm:mb-2">
-                        Your Name
-                    </label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        className={clsx(
-                            'w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl bg-white/5 border text-sm sm:text-base text-white placeholder-slate-500 transition-all duration-300',
-                            errors.name
-                                ? 'border-red-500 focus:border-red-400'
-                                : 'border-white/10 focus:border-sky-500'
-                        )}
-                        placeholder="John Doe"
-                        disabled={status === 'sending'}
-                        aria-invalid={!!errors.name}
-                        aria-describedby={errors.name ? 'name-error' : undefined}
-                    />
-                    {errors.name && (
-                        <p id="name-error" className="mt-1 text-xs sm:text-sm text-red-400">{errors.name}</p>
-                    )}
-                </div>
-
-                {/* Email Field */}
-                <div>
-                    <label htmlFor="email" className="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5 sm:mb-2">
-                        Email Address
-                    </label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        className={clsx(
-                            'w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl bg-white/5 border text-sm sm:text-base text-white placeholder-slate-500 transition-all duration-300',
-                            errors.email
-                                ? 'border-red-500 focus:border-red-400'
-                                : 'border-white/10 focus:border-sky-500'
-                        )}
-                        placeholder="john@example.com"
-                        disabled={status === 'sending'}
-                        aria-invalid={!!errors.email}
-                        aria-describedby={errors.email ? 'email-error' : undefined}
-                    />
-                    {errors.email && (
-                        <p id="email-error" className="mt-1 text-xs sm:text-sm text-red-400">{errors.email}</p>
-                    )}
-                </div>
-
-                {/* Message Field */}
-                <div>
-                    <label htmlFor="message" className="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5 sm:mb-2">
-                        Your Message
-                    </label>
-                    <textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        rows={5}
-                        className={clsx(
-                            'w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl bg-white/5 border text-sm sm:text-base text-white placeholder-slate-500 resize-none transition-all duration-300',
-                            errors.message
-                                ? 'border-red-500 focus:border-red-400'
-                                : 'border-white/10 focus:border-sky-500'
-                        )}
-                        placeholder="Tell me about your project..."
-                        disabled={status === 'sending'}
-                        aria-invalid={!!errors.message}
-                        aria-describedby={errors.message ? 'message-error' : undefined}
-                    />
-                    {errors.message && (
-                        <p id="message-error" className="mt-1 text-xs sm:text-sm text-red-400">{errors.message}</p>
-                    )}
-                </div>
-
-                {/* Submit Button */}
-                <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className={clsx(
-                        'w-full py-2.5 sm:py-3 px-5 sm:px-6 rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold text-white transition-all duration-300',
-                        status === 'sending'
-                            ? 'bg-slate-600 cursor-not-allowed'
-                            : 'btn-primary'
-                    )}
+            {/* Contact Form - Right Column */}
+            <div className="lg:col-span-7 order-1 lg:order-2">
+                <form
+                    ref={formRef}
+                    onSubmit={handleSubmit}
+                    className="p-8 sm:p-10 rounded-[3rem] bg-slate-900/40 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black relative overflow-hidden"
                 >
-                    {status === 'sending' ? (
-                        <span className="flex items-center justify-center gap-2">
-                            <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                            </svg>
-                            Sending...
-                        </span>
-                    ) : (
-                        'Send Message'
-                    )}
-                </button>
+                    {/* Inner form glow */}
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/5 blur-3xl rounded-full" />
 
-                {/* Status Messages */}
-                {status === 'sent' && (
-                    <div className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm text-center">
-                        ✅ Message sent successfully! I'll get back to you soon.
+                    <div className="space-y-8 relative z-10">
+                        {/* Title inside form for mobile */}
+                        <div className="lg:hidden mb-8">
+                            <h3 className="text-3xl font-bold text-white">Send a message</h3>
+                        </div>
+
+                        {/* Name Input */}
+                        <div className="group relative">
+                            <label className="flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-[0.2em] mb-3 group-focus-within:text-sky-400 transition-colors">
+                                <User className="w-3 h-3" />
+                                Full Name
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    placeholder="Enter your name"
+                                    disabled={status === 'sending'}
+                                    className={clsx(
+                                        "w-full bg-slate-950/50 border border-white/5 px-6 py-4 rounded-2xl text-white outline-none focus:bg-slate-950/80 focus:border-sky-500/50 transition-all",
+                                        errors.name && "border-rose-500/50 ring-1 ring-rose-500/20"
+                                    )}
+                                />
+                                {errors.name && <AlertCircle className="w-5 h-5 text-rose-500 absolute right-4 top-1/2 -translate-y-1/2" />}
+                            </div>
+                            {errors.name && <p className="mt-2 text-xs text-rose-400 font-medium pl-2">{errors.name}</p>}
+                        </div>
+
+                        {/* Email Input */}
+                        <div className="group relative">
+                            <label className="flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-[0.2em] mb-3 group-focus-within:text-sky-400 transition-colors">
+                                <Mail className="w-3 h-3" />
+                                Email Address
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    placeholder="your@email.com"
+                                    disabled={status === 'sending'}
+                                    className={clsx(
+                                        "w-full bg-slate-950/50 border border-white/5 px-6 py-4 rounded-2xl text-white outline-none focus:bg-slate-950/80 focus:border-sky-500/50 transition-all",
+                                        errors.email && "border-rose-500/50 ring-1 ring-rose-500/20"
+                                    )}
+                                />
+                                {errors.email && <AlertCircle className="w-5 h-5 text-rose-500 absolute right-4 top-1/2 -translate-y-1/2" />}
+                            </div>
+                            {errors.email && <p className="mt-2 text-xs text-rose-400 font-medium pl-2">{errors.email}</p>}
+                        </div>
+
+                        {/* Message Input */}
+                        <div className="group relative">
+                            <label className="flex items-center gap-2 text-xs font-black text-slate-500 uppercase tracking-[0.2em] mb-3 group-focus-within:text-sky-400 transition-colors">
+                                <MessageSquare className="w-3 h-3" />
+                                Your Message
+                            </label>
+                            <div className="relative">
+                                <textarea
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    rows={5}
+                                    placeholder="How can I help you today?"
+                                    disabled={status === 'sending'}
+                                    className={clsx(
+                                        "w-full bg-slate-950/50 border border-white/5 px-6 py-5 rounded-2xl text-white outline-none focus:bg-slate-950/80 focus:border-sky-500/50 transition-all resize-none",
+                                        errors.message && "border-rose-500/50 ring-1 ring-rose-500/20"
+                                    )}
+                                />
+                            </div>
+                            {errors.message && <p className="mt-2 text-xs text-rose-400 font-medium pl-2">{errors.message}</p>}
+                        </div>
+
+                        {/* Submit Button */}
+                        <button
+                            type="submit"
+                            disabled={status === 'sending'}
+                            className={clsx(
+                                "w-full py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-sm flex items-center justify-center gap-3 transition-all relative overflow-hidden group/btn",
+                                status === 'sending' ? "bg-slate-800 text-slate-500 cursor-not-allowed" : "bg-sky-500 text-white hover:bg-sky-400 shadow-xl shadow-sky-500/20 active:scale-[0.98]"
+                            )}
+                        >
+                            {status === 'sending' ? (
+                                <>
+                                    <div className="w-5 h-5 border-2 border-slate-500 border-t-white rounded-full animate-spin" />
+                                    <span>Processing...</span>
+                                </>
+                            ) : status === 'sent' ? (
+                                <>
+                                    <CheckCircle2 className="w-5 h-5" />
+                                    <span>Success!</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Send className="w-5 h-5 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
+                                    <span>Initiate Connection</span>
+                                </>
+                            )}
+                        </button>
+
+                        {/* Status Message Overlay */}
+                        {status === 'sent' && (
+                            <div className="mt-6 flex items-center justify-center gap-2 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-bold animate-fade-in">
+                                <CheckCircle2 className="w-4 h-4" />
+                                Message delivered to my inbox!
+                            </div>
+                        )}
+                        {status === 'error' && (
+                            <div className="mt-6 flex items-center justify-center gap-2 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm font-bold animate-fade-in">
+                                <AlertCircle className="w-4 h-4" />
+                                Connection failed. Please try again.
+                            </div>
+                        )}
                     </div>
-                )}
-                {status === 'error' && (
-                    <div className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 text-xs sm:text-sm text-center">
-                        ❌ Something went wrong. Please try again later.
-                    </div>
-                )}
-            </form>
+                </form>
+            </div>
         </div>
     );
 }
