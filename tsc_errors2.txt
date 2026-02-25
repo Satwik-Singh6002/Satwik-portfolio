@@ -1,0 +1,2 @@
+﻿src/app/api/auth/register/route.ts(38,32): error TS2339: Property 'errors' does not exist on type 'ZodError<unknown>'.
+src/lib/stripe.ts(5,5): error TS2322: Type '"2024-12-18.acacia"' is not assignable to type '"2026-01-28.clover"'.

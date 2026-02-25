@@ -1,0 +1,66 @@
+﻿node.exe : Prisma 
+schema loaded from 
+prisma\schema.prism
+a.
+At C:\Program Files
+\nodejs\npx.ps1:29 
+char:3
++   & $NODE_EXE 
+$NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
+    + CategoryInfo 
+             : No  
+  tSpecified: (P   
+ risma schema l    
+...\schema.pri    
+sma.:String) [    
+], RemoteExcep    
+tion
+    + FullyQualifi 
+   edErrorId : Na  
+  tiveCommandErr   
+ or
+ 
+Error: Prisma 
+schema validation 
+- (get-config wasm)
+Error code: P1012
+error: The 
+datasource 
+property `url` is 
+no longer 
+supported in 
+schema files. Move 
+connection URLs 
+for Migrate to 
+`prisma.config.ts` 
+and pass either 
+`adapter` for a 
+direct database 
+connection or 
+`accelerateUrl` 
+for Accelerate to 
+the `PrismaClient` 
+constructor. See ht
+tps://pris.ly/d/con
+fig-datasource and 
+https://pris.ly/d/p
+risma7-client-confi
+g
+  -->  prisma\schem
+a.prisma:8
+   | 
+ 7 |   provider = 
+"postgresql"
+ 8 |   url      = 
+env("DATABASE_URL")
+   | 
+
+Validation Error 
+Count: 1
+[Context: 
+getConfig]
+
+Prisma CLI Version 
+: 7.4.0

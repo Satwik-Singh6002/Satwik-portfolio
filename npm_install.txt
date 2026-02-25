@@ -1,0 +1,12 @@
+﻿
+removed 73 packages, changed 7 packages, and audited 484 packages in 18s
+
+164 packages are looking for funding
+  run `npm fund` for details
+
+15 vulnerabilities (3 low, 8 moderate, 4 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
