@@ -174,7 +174,7 @@ export default function AboutTimeline() {
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-4 transition-colors hover:bg-white/10 group">
                             <Calendar className="w-5 h-5 text-purple-400 mb-2 group-hover:scale-110 transition-transform" />
                             <p className="text-xs uppercase tracking-widest text-slate-500 mb-1">Status</p>
-                            <p className="text-sm font-bold text-white">Final Year B.Tech</p>
+                            <p className="text-sm font-bold text-white">Second Year B.Tech</p>
                         </div>
                     </div>
 
