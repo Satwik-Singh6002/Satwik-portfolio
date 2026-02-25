@@ -16,7 +16,7 @@ export default defineConfig({
   },
   build: {
     target: 'es2020',
-    minify: true,
+    minify: 'esbuild',
     rollupOptions: {
       output: {
         manualChunks: {
@@ -29,5 +29,11 @@ export default defineConfig({
     },
     cssCodeSplit: true,
     sourcemap: false,
+    chunkSizeWarningLimit: 600,
+    // esbuild minification options
+    // drop console/debugger in production
+  },
+  esbuild: {
+    drop: ['console', 'debugger'],
   },
 })

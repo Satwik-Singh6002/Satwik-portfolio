@@ -160,15 +160,9 @@ export default function ThreeDHero() {
         };
     }, []);
 
-    if (reducedMotion) {
-        // Static fallback for users who prefer reduced motion
-        return (
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/30 to-slate-900" />
-        );
-    }
-
     // Increase quality on first user interaction to avoid heavy initial work
     useEffect(() => {
+        if (reducedMotion) return;
         const onFirstInteraction = () => {
             setHighQuality(true);
             setDpr(Math.min(window.devicePixelRatio || 1, 2));
@@ -184,7 +178,14 @@ export default function ThreeDHero() {
             window.removeEventListener('pointermove', onFirstInteraction);
             window.removeEventListener('click', onFirstInteraction);
         };
-    }, []);
+    }, [reducedMotion]);
+
+    if (reducedMotion) {
+        // Static fallback for users who prefer reduced motion
+        return (
+            <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/30 to-slate-900" />
+        );
+    }
 
     return (
         <Canvas
