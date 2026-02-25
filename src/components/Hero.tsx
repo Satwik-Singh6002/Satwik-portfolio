@@ -1,79 +1,15 @@
-import { useRef, useEffect, useState, useMemo, Suspense } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Float, Stars, Html } from '@react-three/drei';
-import * as THREE from 'three';
+import { useRef, useEffect, useState, Suspense, lazy } from 'react';
 import { gsap } from 'gsap';
 import TypingText from './TypingText';
 import { ArrowRight, Code2, Sparkles, Target, Crown, Star } from 'lucide-react';
 
-// Floating geometric shape component
-function FloatingMesh({ position, color, geometry = 'icosahedron', size = 1 }: { position: [number, number, number], color: string, geometry?: string, size?: number }) {
-    const meshRef = useRef<THREE.Mesh>(null!);
-    useFrame((_, delta) => {
-        meshRef.current.rotation.x += delta * 0.1;
-        meshRef.current.rotation.y += delta * 0.15;
-    });
-    return (
-        <Float speed={1.5} rotationIntensity={0.5} floatIntensity={1}>
-            <mesh ref={meshRef} position={position}>
-                {geometry === 'octahedron' && <octahedronGeometry args={[size, 0]} />}
-                {geometry === 'torus' && <torusGeometry args={[size, size * 0.4, 16, 32]} />}
-                {geometry === 'torusKnot' && <torusKnotGeometry args={[size * 0.7, size * 0.25, 100, 16]} />}
-                {geometry === 'icosahedron' && <icosahedronGeometry args={[size, 1]} />}
-                <meshStandardMaterial color={color} metalness={0.8} roughness={0.2} transparent opacity={0.7} wireframe />
-            </mesh>
-        </Float>
-    );
-}
-
-// Particles
-function Particles({ count = 200 }) {
-    const particlesRef = useRef<THREE.Points>(null!);
-    const positions = useMemo(() => {
-        const pos = new Float32Array(count * 3);
-        for (let i = 0; i < count * 3; i += 3) {
-            pos[i] = (Math.random() - 0.5) * 30;
-            pos[i + 1] = (Math.random() - 0.5) * 30;
-            pos[i + 2] = (Math.random() - 0.5) * 30;
-        }
-        return pos;
-    }, [count]);
-    useFrame((_, delta) => {
-        particlesRef.current.rotation.y += delta * 0.02;
-    });
-    return (
-        <points ref={particlesRef}>
-            <bufferGeometry>
-                <bufferAttribute attach="attributes-position" count={positions.length / 3} array={positions} itemSize={3} />
-            </bufferGeometry>
-            <pointsMaterial color="#60a5fa" size={0.05} transparent opacity={0.6} sizeAttenuation />
-        </points>
-    );
-}
-
-// Camera mouse parallax
-function CameraRig() {
-    const { camera } = useThree();
-    const mouse = useRef({ x: 0, y: 0 });
-    useEffect(() => {
-        const handleMove = (e: MouseEvent) => {
-            mouse.current = { x: (e.clientX / window.innerWidth - 0.5) * 2, y: (e.clientY / window.innerHeight - 0.5) * 2 };
-        };
-        window.addEventListener('mousemove', handleMove);
-        return () => window.removeEventListener('mousemove', handleMove);
-    }, []);
-    useFrame(() => {
-        camera.position.x += (mouse.current.x * 0.5 - camera.position.x) * 0.05;
-        camera.position.y += (-mouse.current.y * 0.5 - camera.position.y) * 0.05;
-        camera.lookAt(0, 0, 0);
-    });
-    return null;
-}
+const ThreeDHero = lazy(() => import('./ThreeDHero'));
 
 export default function Hero() {
     const [isMobile, setIsMobile] = useState(false);
     const [reducedMotion, setReducedMotion] = useState(false);
     const contentRef = useRef<HTMLDivElement>(null);
+    const [load3D, setLoad3D] = useState(false);
 
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -99,6 +35,25 @@ export default function Hero() {
         }
     }, []);
 
+    // Defer loading heavy 3D scene until browser is idle to improve LCP
+    useEffect(() => {
+        let idleId: number | undefined;
+        const start = () => setLoad3D(true);
+        if ('requestIdleCallback' in window) {
+            // @ts-ignore
+            idleId = requestIdleCallback(start, { timeout: 2000 });
+        } else {
+            idleId = window.setTimeout(start, 2000);
+        }
+        return () => {
+            if (typeof idleId === 'number') {
+                // @ts-ignore
+                if ('cancelIdleCallback' in window) cancelIdleCallback(idleId);
+                else clearTimeout(idleId);
+            }
+        };
+    }, []);
+
     const scrollToProjects = () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
     const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
 
@@ -116,29 +71,15 @@ export default function Hero() {
 
     return (
         <section id="hero" className="relative w-full min-h-screen overflow-hidden">
-            {/* 3D Background */}
+            {/* 3D Background (deferred) */}
             <div className="absolute inset-0 z-0">
-                <Canvas camera={{ position: [0, 0, 8], fov: 50 }} dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 2)}>
-                    <color attach="background" args={['#0f172a']} />
-                    <ambientLight intensity={0.4} />
-                    <directionalLight position={[5, 5, 5]} intensity={0.8} color="#60a5fa" />
-                    <pointLight position={[-5, -5, 5]} intensity={0.5} color="#7c3aed" />
-                    <pointLight position={[0, 5, -5]} intensity={0.3} color="#06b6d4" />
-                    <Suspense fallback={<Html center className="text-white">Loading 3D...</Html>}>
-                        <Stars radius={100} depth={50} count={isMobile ? 1000 : 3000} factor={4} saturation={0} fade speed={1} />
-                        <FloatingMesh position={[-3, 1.5, -2]} color="#60a5fa" geometry="icosahedron" size={1.2} />
-                        <FloatingMesh position={[3, -1, -1]} color="#7c3aed" geometry="octahedron" size={1} />
-                        <FloatingMesh position={[0, 2.5, -3]} color="#06b6d4" geometry="torus" size={0.8} />
-                        {!isMobile && (
-                            <>
-                                <FloatingMesh position={[-4, -2, -4]} color="#f43f5e" geometry="torusKnot" size={0.6} />
-                                <FloatingMesh position={[4.5, 1, -3]} color="#10b981" geometry="icosahedron" size={0.7} />
-                                <Particles count={300} />
-                                <CameraRig />
-                            </>
-                        )}
+                {load3D ? (
+                    <Suspense fallback={<div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/30 to-slate-900" />}>
+                        <ThreeDHero />
                     </Suspense>
-                </Canvas>
+                ) : (
+                    <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/30 to-slate-900" />
+                )}
             </div>
 
             {/* Content Overlay */}

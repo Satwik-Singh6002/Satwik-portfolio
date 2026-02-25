@@ -139,6 +139,8 @@ function LoadingFallback() {
 export default function ThreeDHero() {
     const [isMobile, setIsMobile] = useState(false);
     const [reducedMotion, setReducedMotion] = useState(false);
+    const [highQuality, setHighQuality] = useState(false);
+    const [dpr, setDpr] = useState(1 as number | [number, number]);
 
     useEffect(() => {
         // Check for mobile
@@ -165,11 +167,30 @@ export default function ThreeDHero() {
         );
     }
 
+    // Increase quality on first user interaction to avoid heavy initial work
+    useEffect(() => {
+        const onFirstInteraction = () => {
+            setHighQuality(true);
+            setDpr(Math.min(window.devicePixelRatio || 1, 2));
+            window.removeEventListener('pointermove', onFirstInteraction);
+            window.removeEventListener('click', onFirstInteraction);
+        };
+        window.addEventListener('pointermove', onFirstInteraction, { once: true });
+        window.addEventListener('click', onFirstInteraction, { once: true });
+        // Also raise quality after a short idle timeout as a fallback
+        const t = window.setTimeout(() => onFirstInteraction(), 3000);
+        return () => {
+            clearTimeout(t);
+            window.removeEventListener('pointermove', onFirstInteraction);
+            window.removeEventListener('click', onFirstInteraction);
+        };
+    }, []);
+
     return (
         <Canvas
             camera={{ position: [0, 0, 8], fov: 50 }}
             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 2)}
+            dpr={dpr}
         >
             {/* Dark gradient background */}
             <color attach="background" args={['#0f172a']} />
@@ -185,7 +206,7 @@ export default function ThreeDHero() {
                 <Stars
                     radius={100}
                     depth={50}
-                    count={isMobile ? 1000 : 3000}
+                    count={highQuality ? (isMobile ? 1000 : 3000) : (isMobile ? 400 : 800)}
                     factor={4}
                     saturation={0}
                     fade
@@ -201,7 +222,7 @@ export default function ThreeDHero() {
                     <>
                         <FloatingMesh position={[-4, -2, -4]} color="#f43f5e" geometry="torusKnot" size={0.6} />
                         <FloatingMesh position={[4.5, 1, -3]} color="#10b981" geometry="icosahedron" size={0.7} />
-                        <Particles count={300} />
+                        <Particles count={highQuality ? 300 : 60} />
                     </>
                 )}
 

@@ -142,6 +142,8 @@ export default function ProfilePicture3D({
                 ref={imageRef}
                 src={src}
                 alt={alt}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-2 rounded-full object-cover"
                 style={{
                     transformStyle: 'preserve-3d',

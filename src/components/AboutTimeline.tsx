@@ -19,7 +19,7 @@ const timelineItems: TimelineItem[] = [
         year: '2021 - 2025',
         title: 'Bachelor of Technology',
         subtitle: 'Computer Science and Engineering',
-        description: 'Jaipur National University - Pursuing comprehensive education in software development, algorithms, and modern web technologies.',
+        description: 'Jaipur National University - Currently in my 2nd year, pursuing a comprehensive education in software development, algorithms, and modern web technologies.',
         icon: <GraduationCap className="w-6 h-6" />
     },
     {
@@ -104,6 +104,8 @@ export default function AboutTimeline() {
                                     <img
                                         src="/profile.jpg"
                                         alt="Satwik Singh"
+                                        loading="lazy"
+                                        decoding="async"
                                         className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                                     />
                                     {/* Glass Overlay on Hover */}
@@ -135,7 +137,7 @@ export default function AboutTimeline() {
                         <div className="absolute -bottom-10 -right-6 sm:-right-10 animate-bounce transition-all duration-300 hover:scale-110 cursor-pointer pointer-events-auto z-20" style={{ animationDuration: '3.5s', animationDelay: '1s' }}>
                             <div className="glass px-4 py-2 rounded-xl flex items-center gap-2 border border-emerald-500/30 shadow-lg shadow-emerald-500/10">
                                 <User className="w-4 h-4 text-emerald-400" />
-                                <span className="text-sm font-bold text-white">Creative Coder</span>
+                                <span className="text-sm font-bold text-white whitespace-nowrap">2nd Year B.Tech</span>
                             </div>
                         </div>
 

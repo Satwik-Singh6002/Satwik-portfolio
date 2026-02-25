@@ -191,7 +191,7 @@ export default function TubesCursor() {
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
                                 <span className="text-xs sm:text-sm font-medium text-emerald-300">
-                                    Available for Opportunities
+                                    2nd Year B.Tech Student
                                 </span>
                             </div>
                         </div>
@@ -307,7 +307,7 @@ export default function TubesCursor() {
                                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                                             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                                         </span>
-                                        AVAILABLE
+                                        B.TECH STUDENT
                                     </div>
                                     <div className="inline-flex items-center gap-1.5 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1.5 text-[10px] font-medium tracking-wide text-yellow-300">
                                         <Crown className="w-3 h-3 text-yellow-400" />

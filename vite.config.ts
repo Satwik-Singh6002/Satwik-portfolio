@@ -8,7 +8,11 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL('./src', import.meta.url)),
+      // Force all imports of `three` to resolve to the single package copy
+      three: fileURLToPath(new URL('./node_modules/three', import.meta.url)),
     },
+    // Ensure the bundler treats `three` as a deduplicated package
+    dedupe: ['three'],
   },
   build: {
     target: 'es2020',
