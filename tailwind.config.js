@@ -5,6 +5,20 @@ export default {
         "./src/**/*.{js,ts,jsx,tsx}",
     ],
     darkMode: 'class',
+    safelist: [
+        // Dynamic color classes used in ProjectGallery and SkillsSection
+        ...['sky', 'purple', 'emerald', 'amber', 'rose', 'cyan', 'blue', 'indigo', 'orange', 'pink'].flatMap(color => [
+            `bg-${color}-500`,
+            `bg-${color}-400`,
+            `hover:bg-${color}-400`,
+            `text-${color}-400`,
+            `text-${color}-400/20`,
+            `text-${color}-400/40`,
+            `text-${color}-500`,
+            `shadow-${color}-500/20`,
+            `border-${color}-500/30`,
+        ]),
+    ],
     theme: {
         extend: {
             fontFamily: {

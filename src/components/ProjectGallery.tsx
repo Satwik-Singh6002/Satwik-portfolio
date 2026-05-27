@@ -7,6 +7,16 @@ import { Github, Code2, Rocket, ArrowUpRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Color map for project themes - avoids dynamic Tailwind class issues
+const colorMap: Record<string, { bg: string; bgHover: string; text: string; shadow: string }> = {
+    sky: { bg: '#0ea5e9', bgHover: '#38bdf8', text: 'rgba(14, 165, 233, 0.4)', shadow: 'rgba(14, 165, 233, 0.2)' },
+    purple: { bg: '#a855f7', bgHover: '#c084fc', text: 'rgba(168, 85, 247, 0.4)', shadow: 'rgba(168, 85, 247, 0.2)' },
+    emerald: { bg: '#10b981', bgHover: '#34d399', text: 'rgba(16, 185, 129, 0.4)', shadow: 'rgba(16, 185, 129, 0.2)' },
+    amber: { bg: '#f59e0b', bgHover: '#fbbf24', text: 'rgba(245, 158, 11, 0.4)', shadow: 'rgba(245, 158, 11, 0.2)' },
+    rose: { bg: '#f43f5e', bgHover: '#fb7185', text: 'rgba(244, 63, 94, 0.4)', shadow: 'rgba(244, 63, 94, 0.2)' },
+    cyan: { bg: '#06b6d4', bgHover: '#22d3ee', text: 'rgba(6, 182, 212, 0.4)', shadow: 'rgba(6, 182, 212, 0.2)' },
+};
+
 export default function ProjectGallery() {
     const gridRef = useRef<HTMLDivElement>(null);
 
@@ -39,7 +49,7 @@ export default function ProjectGallery() {
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-12"
             >
                 {projects.map((project, index) => {
-                    const projectTheme = project.color || 'sky';
+                    const theme = colorMap[project.color || 'sky'] || colorMap.sky;
                     const number = index + 1;
 
                     return (
@@ -70,7 +80,7 @@ export default function ProjectGallery() {
                                     {/* Floating Stats / Tags */}
                                     <div className="absolute top-8 left-8 z-20 flex flex-col gap-3">
                                         <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-white font-mono text-[10px] tracking-widest uppercase">
-                                            <span className={`w-2 h-2 rounded-full bg-${projectTheme}-500 animate-pulse`} />
+                                            <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: theme.bg }} />
                                             Project 0{number}
                                         </div>
                                     </div>
@@ -102,7 +112,13 @@ export default function ProjectGallery() {
                                                     href={project.demo}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className={`flex items-center gap-3 px-6 py-3 rounded-2xl bg-${projectTheme}-500 hover:bg-${projectTheme}-400 text-white font-black uppercase text-xs tracking-widest transition-all hover:scale-105 active:scale-95 shadow-xl shadow-${projectTheme}-500/20 group/btn`}
+                                                    className="flex items-center gap-3 px-6 py-3 rounded-2xl text-white font-black uppercase text-xs tracking-widest transition-all hover:scale-105 active:scale-95 group/btn"
+                                                    style={{
+                                                        backgroundColor: theme.bg,
+                                                        boxShadow: `0 10px 25px -5px ${theme.shadow}`,
+                                                    }}
+                                                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = theme.bgHover)}
+                                                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = theme.bg)}
                                                 >
                                                     <Rocket className="w-4 h-4" />
                                                     View Live
@@ -124,7 +140,7 @@ export default function ProjectGallery() {
                                     </div>
 
                                     {/* Corner Decorative Element */}
-                                    <div className={`absolute top-0 right-0 p-12 text-${projectTheme}-400/20 group-hover:text-${projectTheme}-400/40 transition-colors duration-500`}>
+                                    <div className="absolute top-0 right-0 p-12 transition-colors duration-500" style={{ color: theme.text }}>
                                         <Code2 className="w-24 h-24 rotate-12 transform-gpu" />
                                     </div>
 

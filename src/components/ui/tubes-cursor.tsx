@@ -4,6 +4,18 @@ import TypingText from '../TypingText';
 
 // @ts-ignore
 window.THREE = THREE;
+
+// Suppress "Multiple instances of Three.js being imported" warnings from pre-bundled assets
+if (typeof window !== 'undefined') {
+    const originalWarn = console.warn;
+    console.warn = (...args: any[]) => {
+        if (args[0] && typeof args[0] === 'string' && args[0].includes('Multiple instances of Three.js')) {
+            return;
+        }
+        originalWarn(...args);
+    };
+}
+
 import {
     ArrowRight,
     Target,
@@ -58,42 +70,47 @@ export default function TubesCursor() {
 
     // This effect runs once when the component mounts
     useEffect(() => {
-        const initTimer = setTimeout(() => {
-            // @ts-ignore
-            import('https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js')
-                .then((module) => {
-                    // Try different ways the library might be exported, including global window
-                    // @ts-ignore
-                    const TubesCursorLib = module.default || window.TubesCursor || module.TubesCursor || (typeof module === 'function' ? module : null);
+        let isMounted = true;
+        let appInstance: any = null;
 
-                    if (!TubesCursorLib) {
-                        console.error("TubesCursor library not found in module or window");
-                        return;
-                    }
+        // Load the local component dynamically to split it into a separate chunk
+        // @ts-ignore
+        import('threejs-components/build/cursors/tubes1.min.js')
+            .then((module) => {
+                if (!isMounted) return;
 
-                    if (canvasRef.current) {
-                        const app = TubesCursorLib(canvasRef.current, {
-                            tubes: {
-                                colors: ["#5e72e4", "#8965e0", "#f5365c"],
-                                lights: {
-                                    intensity: 200,
-                                    colors: ["#21d4fd", "#b721ff", "#f4d03f", "#11cdef"]
-                                }
+                const TubesCursorLib = module.default;
+                if (!TubesCursorLib) {
+                    console.error("TubesCursor library default export not found");
+                    return;
+                }
+
+                if (canvasRef.current) {
+                    appInstance = TubesCursorLib(canvasRef.current, {
+                        tubes: {
+                            colors: ["#5e72e4", "#8965e0", "#f5365c"],
+                            lights: {
+                                intensity: 200,
+                                colors: ["#21d4fd", "#b721ff", "#f4d03f", "#11cdef"]
                             }
-                        });
-                        appRef.current = app;
+                        }
+                    });
+                    appRef.current = appInstance;
 
-                        // Force a resize event to ensure Three.js renders correctly
-                        window.dispatchEvent(new Event('resize'));
-                    }
-                })
-                .catch((err) => console.error("Failed to load TubesCursor module:", err));
-        }, 500);
+                    // Force a resize event to ensure Three.js renders correctly
+                    window.dispatchEvent(new Event('resize'));
+                }
+            })
+            .catch((err) => console.error("Failed to load TubesCursor module:", err));
 
         return () => {
-            clearTimeout(initTimer);
+            isMounted = false;
+            if (appInstance && typeof appInstance.dispose === 'function') {
+                appInstance.dispose();
+            }
             if (appRef.current && typeof appRef.current.dispose === 'function') {
                 appRef.current.dispose();
+                appRef.current = null;
             }
         };
     }, []);
@@ -191,15 +208,15 @@ export default function TubesCursor() {
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
                                 <span className="text-xs sm:text-sm font-medium text-emerald-300">
-                                    2nd Year B.Tech Student
+                                    3rd Year B.Tech Student
                                 </span>
                             </div>
                         </div>
 
                         {/* Heading */}
                         <div className="animate-fade-in delay-200 space-y-2">
-                            <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-[0.95]">
-                                <span className="block text-white drop-shadow-lg">SATWIK SINGH</span>
+                            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-[0.95]">
+                                <span className="block text-white drop-shadow-lg" style={{ textShadow: '0 0 40px rgba(96, 165, 250, 0.3), 0 0 80px rgba(168, 85, 247, 0.15)' }}>SATWIK SINGH</span>
                             </h1>
                             <div className="flex items-center gap-3">
                                 <div className="h-1 w-12 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full" />
@@ -233,7 +250,8 @@ export default function TubesCursor() {
                             </button>
 
                             <button
-                                onClick={() => {
+                                onClick={(e) => {
+                                    e.stopPropagation();
                                     scrollToContact();
                                 }}
                                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-blue-400/40 bg-blue-500/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-blue-500/20 hover:border-blue-400/60 hover:scale-[1.03]"
@@ -295,7 +313,7 @@ export default function TubesCursor() {
 
                                 {/* Mini Stats Grid */}
                                 <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
-                                    <StatItem value="3+" label="Years Exp" />
+                                    <StatItem value="3+" label="Months Exp" />
                                     <StatItem value="24/7" label="Dedicated" />
                                     <StatItem value="100%" label="Quality" />
                                 </div>

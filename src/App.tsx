@@ -29,26 +29,28 @@ export default function App() {
   // Handle loading state
   useEffect(() => {
     const handleLoad = () => {
-      // Small buffer for animations to initialize
+      // Very small buffer for layout/animations to initialize
       setTimeout(() => {
         setIsLoading(false);
-        setTimeout(() => setShowContent(true), 500);
-      }, 800);
+        setTimeout(() => setShowContent(true), 200);
+      }, 200);
     };
 
-    if (document.readyState === 'complete') {
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
       handleLoad();
     } else {
+      window.addEventListener('DOMContentLoaded', handleLoad);
       window.addEventListener('load', handleLoad);
     }
 
     // Safety timeout to ensure content is shown even if window load takes too long
     const safetyTimeout = setTimeout(() => {
       setIsLoading(false);
-      setTimeout(() => setShowContent(true), 500);
-    }, 3500);
+      setTimeout(() => setShowContent(true), 200);
+    }, 1500);
 
     return () => {
+      window.removeEventListener('DOMContentLoaded', handleLoad);
       window.removeEventListener('load', handleLoad);
       clearTimeout(safetyTimeout);
     };
@@ -117,14 +119,12 @@ export default function App() {
 
         <main>
           {/* Hero Section */}
-          <section id="hero" aria-label="Hero" className="relative z-[1] min-h-screen">
-            {/* <PortfolioHero /> */}
+          <section id="hero" aria-label="Hero" className="relative z-[1] min-h-screen" style={{ minHeight: '100svh' }}>
             <TubesDemo />
-
           </section>
 
           {/* Projects Section */}
-          <section id="projects" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+          <section id="projects" aria-label="Projects" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden scroll-mt-8">
             {/* Background Text Decoration */}
             <div className="absolute top-10 left-1/2 -translate-x-1/2 text-[10rem] font-bold text-white/[0.02] select-none pointer-events-none whitespace-nowrap hidden lg:block">
               PORTFOLIO
@@ -151,7 +151,7 @@ export default function App() {
           </section>
 
           {/* About Section */}
-          <section id="about" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative">
+          <section id="about" aria-label="About" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative scroll-mt-8">
             {/* Background decoration */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent pointer-events-none" />
 
@@ -173,7 +173,7 @@ export default function App() {
           </section>
 
           {/* Skills Section */}
-          <section id="skills" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+          <section id="skills" aria-label="Skills" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-8">
             <div className="max-w-[var(--max-width)] mx-auto">
               <AnimatedSection animation="fadeUp">
                 <div className="inline-block px-4 py-1.5 mb-4 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest">
@@ -192,7 +192,7 @@ export default function App() {
           </section>
 
           {/* Contact Section */}
-          <section id="contact" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative">
+          <section id="contact" aria-label="Contact" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative scroll-mt-8">
             {/* Background decoration */}
             <div className="absolute inset-0 bg-gradient-to-t from-transparent via-sky-900/10 to-transparent pointer-events-none" />
 

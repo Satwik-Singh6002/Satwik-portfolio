@@ -21,11 +21,12 @@ export const projects: Project[] = [
     },
     {
         id: 'p2',
-        title: 'New Port',
-        description: 'Modern portfolio with immersive 3D animations, particle effects, and smooth scroll interactions.',
-        tags: ['react', 'tailwind', 'gsap'],
-        image: '/profile.jpg',
-        demo: 'https://satwik-portfolio-orpin.vercel.app/',
+        title: 'ADHIKAR',
+        description: 'A digital legal aid and rights advocacy platform designed to raise awareness, provide resources, and promote justice for all.',
+        tags: ['react', 'tailwind', 'supabase', 'advocacy'],
+        image: '/adhikar.png',
+        demo: 'https://github.com/Satwik-Singh6002',
+        repo: 'https://github.com/Satwik-Singh6002',
         color: 'purple'
     },
     {
@@ -39,9 +40,9 @@ export const projects: Project[] = [
     },
     {
         id: 'p6',
-        title: 'JARVIS AI Assistant',
-        description: 'Voice-controlled AI assistant with natural language processing and task automation.',
-        tags: ['python', 'javascript', 'ai'],
+        title: 'Smarty',
+        description: 'An advanced multimodal AI assistant combining Gemini Live audio, face authentication, hand gesture control, and parametric 3D CAD generation.',
+        tags: ['electron', 'react', 'python', 'gemini'],
         image: '/jarvis.png',
         demo: 'https://github.com/Satwik-Singh6002',
         repo: 'https://github.com/Satwik-Singh6002',

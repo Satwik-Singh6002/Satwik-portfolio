@@ -260,12 +260,18 @@ export default function DotNavbar({ theme, setTheme }: DotNavbarProps) {
           }
         }
 
-        /* Hide on very small screens */
+        /* Bottom bar on very small screens */
         @media (max-width: 480px) {
           .dot-navbar {
-            right: 8px;
-            padding: 10px 8px;
-            gap: 14px;
+            right: auto;
+            left: 50%;
+            top: auto;
+            bottom: 16px;
+            transform: translateX(-50%);
+            flex-direction: row;
+            padding: 10px 16px;
+            gap: 12px;
+            border-radius: 9999px;
           }
 
           .dot {
@@ -287,6 +293,16 @@ export default function DotNavbar({ theme, setTheme }: DotNavbarProps) {
           .theme-toggle svg {
             width: 16px;
             height: 16px;
+          }
+
+          .nav-divider {
+            width: 1px;
+            height: 20px;
+            margin: 0 4px;
+          }
+
+          .dot-label {
+            display: none;
           }
         }
       `}</style>

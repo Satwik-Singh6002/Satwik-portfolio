@@ -4,7 +4,12 @@ import { fileURLToPath, URL } from 'url'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react({
+      // Use automatic JSX runtime for smaller bundles
+      jsxRuntime: 'automatic',
+    }),
+  ],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL('./src', import.meta.url)),
@@ -30,10 +35,19 @@ export default defineConfig({
     cssCodeSplit: true,
     sourcemap: false,
     chunkSizeWarningLimit: 600,
-    // esbuild minification options
-    // drop console/debugger in production
+    // Compress assets
+    assetsInlineLimit: 4096,
   },
   esbuild: {
     drop: ['console', 'debugger'],
+  },
+  // Optimize dependency pre-bundling
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'gsap', 'clsx', 'lucide-react'],
+  },
+  // Dev server settings
+  server: {
+    open: true,
+    host: true,
   },
 })

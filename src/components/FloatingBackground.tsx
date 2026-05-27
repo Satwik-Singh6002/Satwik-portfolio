@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, memo } from 'react';
 import { gsap } from 'gsap';
 
 interface FloatingShape {
@@ -13,17 +13,66 @@ interface FloatingShape {
     duration: number;
 }
 
-export default function FloatingBackground() {
-    const containerRef = useRef<HTMLDivElement>(null);
+const shapes: FloatingShape[] = [
+    { id: 1, type: 'circle', size: 300, x: 10, y: 20, color: 'rgba(14, 165, 233, 0.15)', blur: 60, opacity: 0.4, duration: 20 },
+    { id: 2, type: 'circle', size: 200, x: 80, y: 70, color: 'rgba(124, 58, 237, 0.15)', blur: 50, opacity: 0.3, duration: 25 },
+    { id: 3, type: 'square', size: 150, x: 60, y: 10, color: 'rgba(6, 182, 212, 0.1)', blur: 40, opacity: 0.25, duration: 18 },
+    { id: 4, type: 'hexagon', size: 120, x: 20, y: 80, color: 'rgba(16, 185, 129, 0.1)', blur: 35, opacity: 0.2, duration: 22 },
+    { id: 5, type: 'triangle', size: 180, x: 90, y: 30, color: 'rgba(244, 63, 94, 0.1)', blur: 45, opacity: 0.25, duration: 28 },
+    { id: 6, type: 'circle', size: 100, x: 40, y: 50, color: 'rgba(14, 165, 233, 0.2)', blur: 30, opacity: 0.35, duration: 15 },
+];
 
-    const shapes: FloatingShape[] = [
-        { id: 1, type: 'circle', size: 300, x: 10, y: 20, color: 'rgba(14, 165, 233, 0.15)', blur: 60, opacity: 0.4, duration: 20 },
-        { id: 2, type: 'circle', size: 200, x: 80, y: 70, color: 'rgba(124, 58, 237, 0.15)', blur: 50, opacity: 0.3, duration: 25 },
-        { id: 3, type: 'square', size: 150, x: 60, y: 10, color: 'rgba(6, 182, 212, 0.1)', blur: 40, opacity: 0.25, duration: 18 },
-        { id: 4, type: 'hexagon', size: 120, x: 20, y: 80, color: 'rgba(16, 185, 129, 0.1)', blur: 35, opacity: 0.2, duration: 22 },
-        { id: 5, type: 'triangle', size: 180, x: 90, y: 30, color: 'rgba(244, 63, 94, 0.1)', blur: 45, opacity: 0.25, duration: 28 },
-        { id: 6, type: 'circle', size: 100, x: 40, y: 50, color: 'rgba(14, 165, 233, 0.2)', blur: 30, opacity: 0.35, duration: 15 },
-    ];
+function getShapeSVG(type: string, size: number, color: string) {
+    switch (type) {
+        case 'square':
+            return (
+                <div
+                    style={{
+                        width: size,
+                        height: size,
+                        background: color,
+                        borderRadius: '20%',
+                        transform: 'rotate(45deg)'
+                    }}
+                />
+            );
+        case 'triangle':
+            return (
+                <div
+                    style={{
+                        width: 0,
+                        height: 0,
+                        borderLeft: `${size / 2}px solid transparent`,
+                        borderRight: `${size / 2}px solid transparent`,
+                        borderBottom: `${size}px solid ${color}`
+                    }}
+                />
+            );
+        case 'hexagon':
+            return (
+                <svg width={size} height={size} viewBox="0 0 100 100">
+                    <polygon
+                        points="50,2 95,25 95,75 50,98 5,75 5,25"
+                        fill={color}
+                    />
+                </svg>
+            );
+        default:
+            return (
+                <div
+                    style={{
+                        width: size,
+                        height: size,
+                        background: color,
+                        borderRadius: '50%'
+                    }}
+                />
+            );
+    }
+}
+
+function FloatingBackground() {
+    const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const container = containerRef.current;
@@ -33,8 +82,9 @@ export default function FloatingBackground() {
 
         shapeElements.forEach((shape, index) => {
             const shapeData = shapes[index];
+            if (!shapeData) return;
 
-            // Random floating animation
+            // Random floating animation with GPU-accelerated transforms
             gsap.to(shape, {
                 y: `+=${Math.random() * 100 - 50}`,
                 x: `+=${Math.random() * 80 - 40}`,
@@ -42,7 +92,8 @@ export default function FloatingBackground() {
                 duration: shapeData.duration,
                 repeat: -1,
                 yoyo: true,
-                ease: 'sine.inOut'
+                ease: 'sine.inOut',
+                force3D: true, // Force GPU acceleration
             });
         });
 
@@ -50,55 +101,6 @@ export default function FloatingBackground() {
             gsap.killTweensOf(shapeElements);
         };
     }, []);
-
-    const getShapeSVG = (type: string, size: number, color: string) => {
-        switch (type) {
-            case 'square':
-                return (
-                    <div
-                        style={{
-                            width: size,
-                            height: size,
-                            background: color,
-                            borderRadius: '20%',
-                            transform: 'rotate(45deg)'
-                        }}
-                    />
-                );
-            case 'triangle':
-                return (
-                    <div
-                        style={{
-                            width: 0,
-                            height: 0,
-                            borderLeft: `${size / 2}px solid transparent`,
-                            borderRight: `${size / 2}px solid transparent`,
-                            borderBottom: `${size}px solid ${color}`
-                        }}
-                    />
-                );
-            case 'hexagon':
-                return (
-                    <svg width={size} height={size} viewBox="0 0 100 100">
-                        <polygon
-                            points="50,2 95,25 95,75 50,98 5,75 5,25"
-                            fill={color}
-                        />
-                    </svg>
-                );
-            default:
-                return (
-                    <div
-                        style={{
-                            width: size,
-                            height: size,
-                            background: color,
-                            borderRadius: '50%'
-                        }}
-                    />
-                );
-        }
-    };
 
     return (
         <div
@@ -109,13 +111,15 @@ export default function FloatingBackground() {
             {shapes.map((shape) => (
                 <div
                     key={shape.id}
-                    className="floating-shape absolute"
+                    className="floating-shape absolute will-change-transform"
                     style={{
                         left: `${shape.x}%`,
                         top: `${shape.y}%`,
                         filter: `blur(${shape.blur}px)`,
                         opacity: shape.opacity,
-                        transform: 'translate(-50%, -50%)'
+                        transform: 'translate(-50%, -50%) translateZ(0)',
+                        containIntrinsicSize: 'auto',
+                        contain: 'layout paint',
                     }}
                 >
                     {getShapeSVG(shape.type, shape.size, shape.color)}
@@ -140,3 +144,5 @@ export default function FloatingBackground() {
         </div>
     );
 }
+
+export default memo(FloatingBackground);

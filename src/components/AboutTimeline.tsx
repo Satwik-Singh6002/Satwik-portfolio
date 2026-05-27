@@ -16,14 +16,14 @@ interface TimelineItem {
 
 const timelineItems: TimelineItem[] = [
     {
-        year: '2021 - 2025',
+        year: '2024 - 2028',
         title: 'Bachelor of Technology',
         subtitle: 'Computer Science and Engineering',
-        description: 'Jaipur National University - Currently in my 2nd year, pursuing a comprehensive education in software development, algorithms, and modern web technologies.',
+        description: 'Jaipur National University - Currently in my 3rd year, pursuing a comprehensive education in software development, algorithms, and modern web technologies.',
         icon: <GraduationCap className="w-6 h-6" />
     },
     {
-        year: '2020 - 2021',
+        year: '2023 - 2024',
         title: 'High School Diploma',
         subtitle: 'Science Stream',
         description: 'DAV Public School - Built strong foundation in Mathematics and Computer Science.',
@@ -137,7 +137,7 @@ export default function AboutTimeline() {
                         <div className="absolute -bottom-10 -right-6 sm:-right-10 animate-bounce transition-all duration-300 hover:scale-110 cursor-pointer pointer-events-auto z-20" style={{ animationDuration: '3.5s', animationDelay: '1s' }}>
                             <div className="glass px-4 py-2 rounded-xl flex items-center gap-2 border border-emerald-500/30 shadow-lg shadow-emerald-500/10">
                                 <User className="w-4 h-4 text-emerald-400" />
-                                <span className="text-sm font-bold text-white whitespace-nowrap">2nd Year B.Tech</span>
+                                <span className="text-sm font-bold text-white whitespace-nowrap">3rd Year B.Tech</span>
                             </div>
                         </div>
 
@@ -174,7 +174,7 @@ export default function AboutTimeline() {
                         <div className="bg-white/5 border border-white/10 rounded-2xl p-4 transition-colors hover:bg-white/10 group">
                             <Calendar className="w-5 h-5 text-purple-400 mb-2 group-hover:scale-110 transition-transform" />
                             <p className="text-xs uppercase tracking-widest text-slate-500 mb-1">Status</p>
-                            <p className="text-sm font-bold text-white">Second Year B.Tech</p>
+                            <p className="text-sm font-bold text-white">Third Year B.Tech</p>
                         </div>
                     </div>
 
